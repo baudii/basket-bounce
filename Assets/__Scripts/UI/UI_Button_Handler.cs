@@ -1,42 +1,22 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
-using BasketBounce.Systems;
-using BasketBounce.Gameplay.Levels;
-using KK.Common;
-using System.Threading.Tasks;
-using System.Runtime.CompilerServices;
-using System;
 
 namespace BasketBounce.UI
 {
-	public class UI_Button_Handler : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IInitializable
+	public class UI_Button_Handler : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 	{
 		[SerializeField, Tooltip("Needed to adjust size. If none given - this gameobject's rectTransform will be taken by default")] RectTransform iconRect;
 		[SerializeField] bool scaleIcon;
 
-		GameManager gameManager;
-		LevelManager levelManager;
 		UI_Manager uiManager;
-
+		GameController Controller => uiManager.Controller;
 
 		private void Awake()
 		{
+			uiManager = GetComponentInParent<UI_Manager>();
 			if (iconRect == null)
 			{
 				iconRect = (RectTransform)transform;
-			}
-		}
-
-		public void Init()
-        {
-            DIContainer.GetDependency(out gameManager);
-            DIContainer.GetDependency(out uiManager);
-            try
-			{
-				DIContainer.GetDependency(out levelManager);
-			}
-			catch
-			{
 			}
 		}
 
@@ -72,35 +52,10 @@ namespace BasketBounce.UI
 			uiManager.SubmitUiLevelSelector();
 		}
 
-		public async Task Test()
-		{
-			await Task.Delay(1000);
-		}
-
-		public void Restart()
-		{
-			//gm.SetActiveLoadingScreen(true);
-
-			levelManager.SetupLevel();
-			levelManager.CurrentLevelData.ResetLevel();
-			gameManager.ResumeGame();
-		}
-
-		public void Home()
-		{
-			var task = gameManager.HomeAsync();
-		}
-
-
-		public void NextLevel()
-		{
-			levelManager.NextLevel().SafeExectute();
-		}
-
-		public void ResumeGame()
-		{
-			gameManager.ResumeGame();
-		}
+		public void Restart() => Controller.Levels.Restart();
+		public void Home() => Controller.Home();
+		public void NextLevel() => Controller.Levels.NextLevel();
+		public void ResumeGame() => Controller.Game.ResumeGame();
 
 		public void Back()
 		{

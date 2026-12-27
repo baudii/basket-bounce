@@ -22,6 +22,7 @@ namespace BasketBounce.Gameplay.Visuals
 			if (levelManager != null)
 			{
 				levelManager.OnLevelSetupEvent.RemoveListener(Setup);
+				levelManager.OnFinishedLevelEvent.RemoveListener(OnFinishedLevel);
 			}
 		}
 

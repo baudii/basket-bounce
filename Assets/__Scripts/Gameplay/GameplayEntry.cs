@@ -4,12 +4,10 @@ using BasketBounce.Gameplay.Levels;
 using BasketBounce.Systems;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using System.Threading.Tasks;
-using KK.Common;
 
 namespace BasketBounce.Gameplay
 {
-    public class GameplayEntry : SceneEntryPoint
+    public class GameplayEntry : MonoBehaviour
     {
 		[SerializeField] Ball ball;
 		[SerializeField] DollyCameraController dolly;
@@ -19,28 +17,12 @@ namespace BasketBounce.Gameplay
 		[SerializeField] EventSystem eventSystem;
 		[SerializeField] AdManager adManagerPrefab;
 
-		public override Task Setup()
+		public Ball Ball => ball;
+		public DollyCameraController Dolly => dolly;
+		public GestureDetector Gestures => gestureDetector;
+
+		public void Init(GameManager gameManager, LevelManager levelManager)
 		{
-			OnSetup();
-
-            Cts.Token.ThrowIfCancellationRequested();
-
-			DIContainer.Register(ball);
-			DIContainer.Register(dolly);
-			DIContainer.Register(gestureDetector);
-
-			return Task.CompletedTask;
-		}
-
-		public override Task Activate()
-		{
-			OnActivate();
-
-			Cts.Token.ThrowIfCancellationRequested();
-
-			DIContainer.GetDependency(out GameManager gameManager);
-			DIContainer.GetDependency(out LevelManager levelManager);
-
 			gestureDetector.Init(gameManager, eventSystem);
 			ball.Init(gameManager, levelManager, gestureDetector, reflectionLine);
 			dolly.Init(levelManager, ball.transform);
@@ -53,7 +35,6 @@ namespace BasketBounce.Gameplay
                 Debug.LogWarning("[Ads] Missing AdManager prefab.");
 #endif
 
-			return Task.CompletedTask;
 		}
 	}
 }

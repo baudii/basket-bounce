@@ -1,6 +1,5 @@
 using BasketBounce.Gameplay.Levels;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -17,14 +16,30 @@ namespace BasketBounce.UI
         public void Init(UI_MainMenuPlayButton playButton)
         {
             levelIcons = new List<UI_LevelIcon>();
-            int levelCount = levelSet.Chunks.Sum(x => x.LevelCount);
+            for (int i = 0; i < levelSet.LevelCount; i++)
+            {
+                var icon = Instantiate(iconPrefab, iconParent);
+                int index = i;
+                icon.GetComponent<Button>().onClick.AddListener(() => playButton.CacheLevel(levelSet, index));
+                levelIcons.Add(icon);
+            }
+            Refresh();
+        }
+
+        private void OnEnable()
+        {
+            if (levelIcons != null) Refresh();
+        }
+
+        void Refresh()
+        {
             var lastDiscoveredKey = LevelManager.GetLastDiscoveredLevelKey(levelSet.LevelSetId);
             var lastLevelSetKey = LevelManager.GetLastLevelSetIdKey();
             int lastLevelSet = PlayerPrefs.GetInt(lastLevelSetKey, 0);
             int lastLevel = PlayerPrefs.GetInt(lastDiscoveredKey, 0);
-            for (int i = 0; i < levelCount; i++)
+            for (int i = 0; i < levelIcons.Count; i++)
             {
-                var levelIcon = Instantiate(iconPrefab, iconParent);
+                var levelIcon = levelIcons[i];
                 var earnedStarsKey = LevelManager.GetEarnedStarsKey(i, levelSet.LevelSetId);
                 int stars = PlayerPrefs.GetInt(earnedStarsKey, 0);
                 bool isOpen = levelSet.LevelSetId <= lastLevelSet - 1;
@@ -34,13 +49,6 @@ namespace BasketBounce.UI
                 }
 
                 levelIcon.UpdateCell(stars, i, isOpen, false);
-                var button = levelIcon.GetComponent<Button>();
-                int level = i;
-                button.onClick.AddListener(() => 
-                {
-                    playButton.CacheLevel(levelSet.LevelSetId, level);
-                });
-                levelIcons.Add(levelIcon);
             }
         }
 

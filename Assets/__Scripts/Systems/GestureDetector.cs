@@ -11,12 +11,6 @@ namespace BasketBounce.Systems
 	{
 #if UNITY_EDITOR
 		[SerializeField] bool debugDragUpdate;
-		[SerializeField] bool disableBootstrap;
-
-		private void OnValidate()
-		{
-			DisableBootstrap = disableBootstrap;
-		}
 #endif
 		private Camera cam;
 
@@ -32,8 +26,6 @@ namespace BasketBounce.Systems
 		private EventSystem eventSystem;
 
 		bool isDragging;
-
-		public static bool DisableBootstrap;
 
 		public void Init(GameManager gameManager, EventSystem eventSystem)
 		{
@@ -59,6 +51,7 @@ namespace BasketBounce.Systems
 				gameManager.OnInGameExitEvent.RemoveListener(DisableInput);
 			}
 
+			input?.Dispose();
 			OnDragStart = null;
 			OnDragUpdate = null;
 			OnDragEnd = null;
@@ -128,7 +121,12 @@ namespace BasketBounce.Systems
 		}
 
 		public void EnableInput() => input.Enable();
-		public void DisableInput() => input.Disable();
+		public void DisableInput()
+		{
+			StopAllCoroutines();
+			isDragging = false;
+			input.Disable();
+		}
 
 		public void SetActive(bool isActive)
 		{

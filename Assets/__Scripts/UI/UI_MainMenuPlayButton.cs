@@ -1,29 +1,35 @@
 using BasketBounce.Gameplay.Levels;
-using BasketBounce.Systems;
-using KK.Common;
-using System;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace BasketBounce.UI
 {
-	public class UI_MainMenuPlayButton : MonoBehaviour
-	{
-		[SerializeField] Button button;
-		(int, int) levelCached;
+    public class UI_MainMenuPlayButton : MonoBehaviour
+    {
+        [SerializeField] Button button;
+        GameController controller;
+        LevelSet selectedSet;
+        int selectedLevel;
 
-		public void CacheLevel(int levelSet, int level)
-		{
-			levelCached = (levelSet, level);
-			if (!button.interactable)
-				button.interactable = true;
-		}
+        public void Init(GameController game) => controller = game;
 
-		public void StartGame()
-		{
-			DIContainer.GetDependency(out GameManager gameManager);
-			(var levelSet, var level) = levelCached;
-			gameManager.SubmitLevel(levelSet, level).SafeExectute();
-		}
-	}
+        void OnEnable()
+        {
+            selectedSet = null;
+            button.interactable = false;
+        }
+
+        public void CacheLevel(LevelSet section, int level)
+        {
+            selectedSet = section;
+            selectedLevel = level;
+            button.interactable = true;
+        }
+
+        public void StartGame()
+        {
+            if (selectedSet != null)
+                controller.Play(selectedSet, selectedLevel);
+        }
+    }
 }

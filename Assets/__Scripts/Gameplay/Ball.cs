@@ -238,7 +238,9 @@ namespace BasketBounce.Gameplay
 
 		void ResetBall(LevelData levelData)
 		{
-			//transform
+			StopAllCoroutines();
+			transform.DOKill();
+			transform.localScale = initialScale;
 			transform.position = initialPosition;
 			ResetRotation();
 

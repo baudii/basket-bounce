@@ -6,7 +6,6 @@ namespace BasketBounce.Systems
 	[CreateAssetMenu(fileName = "GameSettings", menuName = "Settings/GameSettings")]
     public class GameSettings : ScriptableObject
     {
-		[SerializeField] bool autostartEnabled;
         [SerializeField] AudioMixerSettingsSO audioMixerSettings;
 
         const string musicKey = "Music-key";
@@ -32,7 +31,6 @@ namespace BasketBounce.Systems
             }
         }
 
-        public bool AutoStartEnabled => autostartEnabled;
 
         public void Init()
         {

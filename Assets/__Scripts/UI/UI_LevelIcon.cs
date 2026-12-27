@@ -20,6 +20,11 @@ namespace BasketBounce.UI
 
 		public static int SelectedLevel { get; private set; } = -1;
 
+		private void OnDisable()
+		{
+			if (SelectedLevel == thisLevel) SelectedLevel = -1;
+		}
+
 		public void UpdateCell(int stars, int level, bool isOpened, bool isCurrentLevel)
 		{
 			levelNumText.text = "";
@@ -69,6 +74,7 @@ namespace BasketBounce.UI
 
 		public void OnDeselect(BaseEventData eventData)
 		{
+			if (!isActiveAndEnabled) return;
 			this.Co_DelayedExecute(() =>
 			{
 				if (SelectedLevel == thisLevel)

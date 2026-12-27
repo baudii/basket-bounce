@@ -6,7 +6,7 @@ using BasketBounce.Systems;
 using KK.Common;
 namespace BasketBounce.UI
 {
-	public class UI_LevelNameController : MonoBehaviour, IInitializable
+	public class UI_LevelNameController : MonoBehaviour
 	{
 		[SerializeField] MaskableGraphic target;
 		[SerializeField] float targetAlpha;
@@ -25,10 +25,10 @@ namespace BasketBounce.UI
 
 		GestureDetector gestureDetector;
 		bool isShowingLevelSetName;
-		public void Init()
+		public void Init(GestureDetector gestures)
 		{
 			// initialTextXPos = textRect.localPosition.x; - old
-			DIContainer.GetDependency(out gestureDetector);
+			gestureDetector = gestures;
 			levelTextField.DOFade(0, 0);
 			headerTextField.DOFade(0, 0);
 			levelSetTextField.DOFade(0, 0);
@@ -52,6 +52,11 @@ namespace BasketBounce.UI
 
         public void StartAnimation(string header, int level)
 		{
+			target.DOKill();
+			levelTextField.DOKill();
+			headerTextField.DOKill();
+			levelSetTextField.DOKill();
+			levelSetTextField.alpha = levelTextField.alpha = headerTextField.alpha = 0;
 			levelTextField.text = "Level " + level.ToString();
 			headerTextField.text = header;
 

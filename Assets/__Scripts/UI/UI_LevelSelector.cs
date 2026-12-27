@@ -6,7 +6,7 @@ using BasketBounce.Systems;
 
 namespace BasketBounce.UI
 {
-	public class UI_LevelSelector : MonoBehaviour, IInitializable
+	public class UI_LevelSelector : MonoBehaviour
 	{
 		[SerializeField] UI_LevelIcon levelIconPrefab;
 		[SerializeField] Transform gridParent;
@@ -18,9 +18,9 @@ namespace BasketBounce.UI
 
 		LevelManager levelManager;
 
-        public void Init()
+        public void Init(LevelManager manager)
 		{
-			DIContainer.GetDependency(out levelManager);
+			levelManager = manager;
 			levelManager.OnLevelSetAvailable.AddListener(Setup);
 		}
 
@@ -46,15 +46,17 @@ namespace BasketBounce.UI
 		{
 			int totalStars = 0;
 
-			for (int levelSetIdx = 0; levelSetIdx < levelManager.levelSetPrefabs.Count; levelSetIdx++)
+			MaxTotalStars = 0;
+			for (int index = 0; index < levelManager.SetCount; index++)
 			{
-                for (int i = 0; i < levelManager.levelSetPrefabs[levelSetIdx].GetComponent<LevelSet>().LevelCount; i++)
-                {
-                    var key = LevelManager.GetEarnedStarsKey(i, levelSetIdx);
-                    totalStars += PlayerPrefs.GetInt(key, 0);
-					MaxTotalStars += 3;
-                }
-            }
+				var section = levelManager.GetSet(index);
+				MaxTotalStars += section.LevelCount * 3;
+				for (int i = 0; i < section.LevelCount; i++)
+				{
+					var key = LevelManager.GetEarnedStarsKey(i, section.LevelSetId);
+					totalStars += PlayerPrefs.GetInt(key, 0);
+				}
+			}
 
 			return totalStars;
 		}
@@ -84,7 +86,7 @@ namespace BasketBounce.UI
 			if (selectedLevel == -1)
 				return;
 
-			levelManager.LoadLevelAsync(selectedLevel).SafeExectute();
+			levelManager.LoadLevel(selectedLevel);
 		}
 	}
 }

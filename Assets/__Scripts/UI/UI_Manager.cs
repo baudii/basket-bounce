@@ -5,8 +5,6 @@ using BasketBounce.Gameplay;
 using BasketBounce.Gameplay.Levels;
 using BasketBounce.Models;
 using KK.Common;
-using System;
-using System.Linq;
 
 
 #if UNITY_ANDROID || UNITY_IOS
@@ -15,7 +13,7 @@ using CandyCoded.HapticFeedback;
 
 namespace BasketBounce.UI
 {
-	public class UI_Manager : MonoBehaviour, IInitializable
+	public class UI_Manager : MonoBehaviour
 	{
 		public enum MenuState
 		{
@@ -54,29 +52,28 @@ namespace BasketBounce.UI
 
 		MenuState currentState, prevState;
 
-		UI_LevelNameController uiLevelNameController;
+		public GameController Controller { get; private set; }
 
-		private void Awake()
+		void Awake()
 		{
 			input = new InputMaster();
-			input.Enable();
 			input.Taps.Tap.performed += ctx => Vibrate();
 		}
 
-		public void Init()
+		void OnEnable() => input.Enable();
+		void OnDisable() => input.Disable();
+
+		public void Init(GameController controller, GameplayEntry gameplay)
 		{
-			try
-			{
-                DIContainer.GetDependency(out gameManager);
-                DIContainer.GetDependency(out levelManager);
-                DIContainer.GetDependency(out ball);
-            }
-			catch
-			{
-				DIContainer.Register(this);
-                InitializeChildren(shouldThrow: false);
-				return;
-			}
+			Controller = controller;
+			gameManager = controller.Game;
+			levelManager = controller.Levels;
+			ball = gameplay.Ball;
+
+			bounceCounter.Init(ball);
+			levelSelectorScreen.Init(levelManager);
+			levelNameMainUI.Init(gameplay.Gestures);
+			overview.Init(levelManager, gameplay.Dolly);
 
 			gameManager.OnInGameEnterEvent.AddListener(OnInGameEnter);
 			gameManager.OnInGameExitEvent.AddListener(OnInGameExit);
@@ -91,34 +88,6 @@ namespace BasketBounce.UI
 			ball.OnBallStartStretch += HideOverview;
 			ball.OnBallAbortStretch += ShowOverview;
 			ball.OnStuck += ShowStuckScreen;
-
-			InitializeChildren();
-        }
-
-		private void InitializeChildren(bool shouldThrow = true)
-		{
-			this.Log("Initializing children");
-			var initializables = GetComponentsInChildren<IInitializable>(true);
-
-			foreach (var component in initializables)
-			{
-				if (ReferenceEquals(component, this))
-				{
-					this.Log("Found self");
-					continue;
-				}
-
-				try
-				{
-					this.Log($"Initializing {component.GetType().Name}");
-					component?.Init();
-				}
-				catch (Exception ex)
-				{
-					if (shouldThrow) throw;
-					this.LogError(ex);
-				}
-			}
 		}
 
 		private void OnDestroy()
@@ -201,7 +170,7 @@ namespace BasketBounce.UI
 					return;
 			}
 
-			gameManager.InMenu();
+			gameManager.Pause();
 			prevState = currentState;
 			currentState = state;
 		}

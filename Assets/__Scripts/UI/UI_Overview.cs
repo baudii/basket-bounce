@@ -12,7 +12,7 @@ using KK.Common;
 
 namespace BasketBounce.UI
 {
-	public class UI_Overview : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IInitializable
+	public class UI_Overview : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 	{
 		[SerializeField] Scrollbar scrollbar;
 		[SerializeField] UI_TweenFadeLoop fadeLoop;
@@ -28,10 +28,10 @@ namespace BasketBounce.UI
 		DollyCameraController dolly;
 		LevelManager levelManager;
 
-		public void Init()
+		public void Init(LevelManager levels, DollyCameraController cameraController)
 		{
-			DIContainer.GetDependency(out levelManager);
-			DIContainer.GetDependency(out dolly);
+			levelManager = levels;
+			dolly = cameraController;
 
 			initialAlphas = new float[maskableGraphics.Length];
 			scrollbar.interactable = true;
@@ -41,12 +41,12 @@ namespace BasketBounce.UI
 				initialAlphas[i] = maskableGraphics[i].color.a;
 			}
 
-			levelManager.OnLevelIsLoadedEvent.AddListener(SetActive);
+			levelManager.OnLevelSetupEvent.AddListener(SetActive);
 		}
 
 		private void OnDestroy()
 		{
-			levelManager.OnLevelIsLoadedEvent.RemoveListener(SetActive);
+			if (levelManager != null) levelManager.OnLevelSetupEvent.RemoveListener(SetActive);
 		}
 
 		private void SetActive(LevelData levelData)

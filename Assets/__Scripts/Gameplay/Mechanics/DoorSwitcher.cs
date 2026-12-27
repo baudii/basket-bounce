@@ -87,6 +87,7 @@ namespace BasketBounce.Gameplay.Mechanics
 
 		private void OnDisable()
 		{
+			sequence?.Kill();
 			if (ball != null)
 			{
 				ball.OnBallReleased -= Enable;

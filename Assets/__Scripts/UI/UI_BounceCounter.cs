@@ -8,16 +8,16 @@ using BasketBounce.Systems;
 
 namespace BasketBounce.UI
 {
-	public class UI_BounceCounter : MonoBehaviour, IInitializable
+	public class UI_BounceCounter : MonoBehaviour
 	{
 		[SerializeField] TextMeshProUGUI textObject;
 		[SerializeField] UI_TweenScale tweenScale;
 		[SerializeField] UI_TweenFade tweenFade;
 		Ball ball;
 
-		public void Init()
+		public void Init(Ball targetBall)
 		{
-			DIContainer.GetDependency(out ball);
+			ball = targetBall;
 			ball.OnBallBounce += OnBounce;
 			ball.OnResetState += ResetState;
 		}

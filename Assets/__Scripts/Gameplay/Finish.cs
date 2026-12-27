@@ -26,7 +26,7 @@ namespace BasketBounce.Gameplay
 
 		public void Initialize()
 		{
-			DIContainer.GetDependency(out levelManager);
+			levelManager = GetComponentInParent<LevelManager>();
 			if (levelManager == null)
 				throw new ArgumentException($"Level Manager can not be null");
 
@@ -103,6 +103,8 @@ namespace BasketBounce.Gameplay
 
 		public void ResetState()
 		{
+			StopAllCoroutines();
+			netCover.SetActive(false);
 			finished = false;
 		}
 	}
