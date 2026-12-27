@@ -35,6 +35,7 @@ namespace BasketBounce.Gameplay.Levels
 
 		public void Init(GameManager gameManager)
 		{
+			RestoreLibraryOrder();
 			game = gameManager;
 			foreach (Transform section in transform)
 			{
@@ -75,7 +76,7 @@ namespace BasketBounce.Gameplay.Levels
 			next.gameObject.SetActive(true);
 			next.Init();
 			OnLevelSetupEvent.Invoke(next);
-			if (index >= PlayerPrefs.GetInt(GetLastDiscoveredLevelKey(LevelSetId), -1))
+			if (PlayerPrefs.GetInt(GetEarnedStarsKey(index, LevelSetId)) == 0)
 				next.OnFirstTimeLoad();
 			game.ResumeGame();
 			OnLevelIsLoadedEvent.Invoke(next);
@@ -126,6 +127,41 @@ namespace BasketBounce.Gameplay.Levels
 		public static string GetLastDiscoveredLevelKey(int levelSetId) => "Player-Last-Level-" + levelSetId;
 
 		public static string GetLastLevelSetIdKey() => "Last-Played-Level-Set";
+
+		static void RestoreLibraryOrder()
+		{
+			const string migrated = "Library-Order-Restored";
+			if (PlayerPrefs.HasKey(migrated))
+				return;
+
+			// Old level numbers in the restored Library order. Save keys are zero-based.
+			int[] previousNumbers = { 7, 8, 9, 6, 10, 14, 13, 11, 12 };
+			const int firstIndex = 5;
+			var stars = new int[previousNumbers.Length];
+			for (int i = 0; i < stars.Length; i++)
+				stars[i] = PlayerPrefs.GetInt(GetEarnedStarsKey(previousNumbers[i] - 1, 0));
+
+			string progressKey = GetLastDiscoveredLevelKey(0);
+			int unlocked = PlayerPrefs.GetInt(progressKey);
+			for (int i = 0; i < stars.Length; i++)
+			{
+				int index = firstIndex + i;
+				string key = GetEarnedStarsKey(index, 0);
+				if (stars[i] == 0)
+					PlayerPrefs.DeleteKey(key);
+				else
+				{
+					PlayerPrefs.SetInt(key, stars[i]);
+					// Keep completed puzzles playable even if they moved further ahead.
+					unlocked = Mathf.Max(unlocked, index);
+				}
+			}
+
+			if (unlocked > 0)
+				PlayerPrefs.SetInt(progressKey, unlocked);
+			PlayerPrefs.SetInt(migrated, 1);
+			PlayerPrefs.Save();
+		}
 
 		void TrySaveStars(int stars)
 		{

@@ -23,10 +23,12 @@ namespace BasketBounce.UI
         public LevelManager Levels => levels;
         bool initialized;
 
+        // The menu reads progress in Start, after level saves have been migrated.
+        void Awake() => levels.Init(Game);
+
         void Start()
         {
             settings.Init();
-            levels.Init(Game);
             playButton.Init(this);
 #if UNITY_EDITOR
             if (testLevel != null)
