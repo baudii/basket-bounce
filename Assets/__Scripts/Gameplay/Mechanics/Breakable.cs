@@ -10,6 +10,10 @@ using BasketBounce.Systems;
 using KK.Common;
 using KK.Common.Gameplay;
 using System.Linq;
+using System.Collections.Generic;
+using System;
+using UnityEngine.Rendering;
+using System.Net;
 
 
 namespace BasketBounce.Gameplay.Mechanics
@@ -18,7 +22,7 @@ namespace BasketBounce.Gameplay.Mechanics
 	{
 		[Header("Dependencies")]
 		[SerializeField] SpriteRenderer sr;
-		[SerializeField] SpriteRenderer[] srs;
+		[SerializeField] List<SpriteRenderer> srs;
 		[SerializeField] Collider2D coll;
 		[SerializeField] Rigidbody2D rb;
 		[SerializeField] GFX_Shadow gfx_shadow;
@@ -27,10 +31,12 @@ namespace BasketBounce.Gameplay.Mechanics
 		[SerializeField] float fallDelay;
 		[SerializeField] float gravityScale;
 		[SerializeField] UnityEvent OnFall;
+		[SerializeField] UnityEvent OnFallAfterDelay;
 		[SerializeField] UnityEvent OnReset;
 		[SerializeField] Color blinkColor;
 		[SerializeField] Vector3 overrideTextPosition;
 		[SerializeField] Vector3 localOffsetTextPosition;
+		[SerializeField] bool isTrigger;
 		private static GameObject _textPrefab;
 		private BreakableCounter_WorldUI _textObj;
 
@@ -70,7 +76,15 @@ namespace BasketBounce.Gameplay.Mechanics
 				if (!TryGetComponent(out sr))
 					sr = gameObject.AddComponent<SpriteRenderer>();
 
-                srs = GetComponentsInChildren<SpriteRenderer>();
+				srs = new();
+
+				transform.ForEachDescendant(x =>
+				{
+                    if (x.TryGetComponent(out SpriteRenderer sp) && !x.TryGetComponent(out GFX_Shadow shadow))
+					{
+						srs.Add(sp);
+					}
+                });
 
 				rb.isKinematic = true;
 				gravityScale = 6;
@@ -92,8 +106,8 @@ namespace BasketBounce.Gameplay.Mechanics
 		private void Awake()
 		{
 			initialColor = sr.color;
-			initialColors = new Color[srs.Length];
-			for (int i = 0; i < srs.Length; ++i)
+			initialColors = new Color[srs.Count];
+			for (int i = 0; i < srs.Count; ++i)
 			{
 				initialColors[i] = srs[i].color;
 			}
@@ -145,20 +159,36 @@ namespace BasketBounce.Gameplay.Mechanics
 
 		private void OnCollisionEnter2D(Collision2D collision)
 		{
-			if (collision.transform.TryGetComponent(out Ball ball))
-			{
-				if (ball.CurrentState != Ball.BallState.Roaming)
-					return;
+            if (isTrigger)
+                return;
 
-				Activation();
-			}
-		}
+            HandleCollision(collision.transform);
+        }
+
+        private void OnTriggerEnter2D(Collider2D collision)
+        {
+            if (!isTrigger)
+				return;
+
+            HandleCollision(collision.transform);
+        }
+
+        void HandleCollision(Transform other)
+		{
+            if (other.TryGetComponent(out Ball ball))
+            {
+                if (ball.CurrentState != Ball.BallState.Roaming)
+                    return;
+
+                Activation();
+            }
+        }
 
 		void UpdateBlinkColor()
 		{
 			_textObj?.SetText(Mathf.Max(hitsToFall - currentHits, 1).ToString());
 
-			if (srs.Length > 1)
+			if (srs.Count > 1)
 			{
                 foreach (var item in srs)
                 {
@@ -192,7 +222,7 @@ namespace BasketBounce.Gameplay.Mechanics
 			if (currentHits >= hitsToFall)
 			{
                 //Break();
-                if (srs.Length > 1)
+                if (srs.Count > 1)
                 {
                     foreach (var item in srs)
                     {
@@ -218,7 +248,7 @@ namespace BasketBounce.Gameplay.Mechanics
 
 		private void Break()
 		{
-            if (srs.Length > 1)
+            if (srs.Count > 1)
             {
                 foreach (var item in srs)
                 {
@@ -229,6 +259,7 @@ namespace BasketBounce.Gameplay.Mechanics
             {
                 sr.DOColor(new Color(initialColor.r, initialColor.g, initialColor.b, 0), 0.5f).SetEase(Ease.InSine);
             }
+			OnFallAfterDelay?.Invoke();
 			gfx_shadow.gameObject.SetActive(false);
 			rb.isKinematic = false;
 			rb.gravityScale = gravityScale;
@@ -248,7 +279,7 @@ namespace BasketBounce.Gameplay.Mechanics
 			{
 				rb.isKinematic = isKinematicInitial;
 				rb.gravityScale = 0;
-				rb.velocity *= 0;
+				rb.linearVelocity *= 0;
 				rb.angularVelocity *= 0;
 				coll.enabled = true;
 			}

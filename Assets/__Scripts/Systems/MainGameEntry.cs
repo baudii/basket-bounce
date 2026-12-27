@@ -14,11 +14,14 @@ namespace BasketBounce.Systems
 		[SerializeField] int testLevel;
 		[SerializeField] int testLevelSet;
 		[SerializeField, Tooltip("Takes the last one in hierarchy")] bool testOpenedLevel;
+		static bool isAutoStarted = false;
 		private async void Start()
 		{
-			if (!gameSettings.AutoStartEnabled)
+			if (!isAutoStarted && !gameSettings.AutoStartEnabled)
 			{
-				DIContainer.GetDependency(out GameManager gameManager);
+                isAutoStarted = true;
+
+                DIContainer.GetDependency(out GameManager gameManager);
 				var level = testLevel;
 				if (testOpenedLevel)
 					level = -1;

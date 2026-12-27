@@ -1,3 +1,4 @@
+using BasketBounce.Ads;
 using BasketBounce.Gameplay.Visuals;
 using BasketBounce.Gameplay.Levels;
 using BasketBounce.Systems;
@@ -16,6 +17,7 @@ namespace BasketBounce.Gameplay
 		[SerializeField] ReflectionLine reflectionLine;
 		[SerializeField] GestureDetector gestureDetector;
 		[SerializeField] EventSystem eventSystem;
+		[SerializeField] AdManager adManagerPrefab;
 
 		public override Task Setup()
 		{
@@ -43,6 +45,13 @@ namespace BasketBounce.Gameplay
 			ball.Init(gameManager, levelManager, gestureDetector, reflectionLine);
 			dolly.Init(levelManager, ball.transform);
 			finishIconHelper.Init(levelManager);
+
+#if (UNITY_ANDROID || UNITY_IOS) && !UNITY_EDITOR
+            if (adManagerPrefab != null)
+                Instantiate(adManagerPrefab, transform).Init(gameManager, levelManager);
+            else
+                Debug.LogWarning("[Ads] Missing AdManager prefab.");
+#endif
 
 			return Task.CompletedTask;
 		}

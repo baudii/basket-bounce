@@ -22,8 +22,7 @@ namespace BasketBounce.Gameplay.Levels
 		[SerializeField] public UnityEvent OnClickAnywhereEvent;
 		[SerializeField] public UnityEvent OnResetEvent;
 
-		public bool isReflectionMode { get; private set; }
-		public void ActivateReflection() => isReflectionMode = true;
+		public bool isReflectionMode;
 
 		ResetableManager resetableManager; 
 		Transform finTransform;

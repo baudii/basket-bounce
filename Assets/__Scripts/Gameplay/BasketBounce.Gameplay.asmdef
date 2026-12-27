@@ -2,6 +2,7 @@
     "name": "BasketBounce.Gameplay",
     "rootNamespace": "BasketBounce.Gameplay",
     "references": [
+        "GUID:167f7061c09900c418ca31675c5bee81",
         "GUID:5a24ba4b42ee07c46afae6d53d14266f",
         "GUID:07f86cff6f088e3439f11d0262ad3915",
         "GUID:e990c6d3770ac6b4e911746e2b03c2a3",

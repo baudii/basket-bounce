@@ -1,56 +1,98 @@
-using UnityEngine;
-using BasketBounce.Models;
+using System;
 using BasketBounce.Gameplay.Levels;
+using BasketBounce.Models;
 using BasketBounce.Systems;
+using UnityEngine;
+using YandexMobileAds;
 
 namespace BasketBounce.Ads
 {
-	public class AdManager : MonoBehaviour
-	{
-		[SerializeField] int restartRequirement, gameOverRequirement, levelCompleteRequirement;
-		[SerializeField] YandexMobileAdsInterstitialScript interstitialScript;
-		[SerializeField] YandexMobileAdsBannerScript bannerScript;
-		int gameOverCount, levelCompleteCount, restartCount;
+    public class AdManager : MonoBehaviour
+    {
+        [Header("Android release only. Empty IDs use Yandex test ads.")]
+        [SerializeField] string androidBannerId;
+        [SerializeField] string androidInterstitialId;
+        [SerializeField, Min(0)] float minimumIntervalSeconds = 90;
+        [SerializeField, Min(1)] int gameOverRequirement = 3, levelCompleteRequirement = 3;
+        [SerializeField] YandexMobileAdsInterstitialScript interstitialScript;
+        [SerializeField] YandexMobileAdsBannerScript bannerScript;
 
-		public void Init(GameManager gameManager, LevelManager levelManager)
-		{
-#if UNITY_ANDROID || UNITY_IOS
-			gameManager.OnGameOverEvent.AddListener(OnGameOver);
-			levelManager.OnFinishedLevelEvent.AddListener(OnLevelComplete);
-			levelManager.OnLevelSetupEvent.AddListener(OnLevelSetup);
+        GameManager gameManager;
+        LevelManager levelManager;
+        int losses, wins;
+        static double nextShowTime;
 
-			interstitialScript.RequestInterstitial();
-			bannerScript.Init();
-			bannerScript.RequestBanner();
-#endif
-		}
-		void OnLevelComplete(ScoreData _)
-		{
-			levelCompleteCount++;
-			CheckRequirements();
-		}
+        public void Init(GameManager game, LevelManager levels)
+        {
+            if (gameManager != null) return;
 
-		void OnGameOver()
-		{
-			gameOverCount++;
-			CheckRequirements();
-		}
+            try
+            {
+                // Preserve the project's existing restriction on personal data collection.
+                MobileAds.SetAgeRestrictedUser(true);
+            }
+            catch (Exception error)
+            {
+                Debug.LogWarning($"[Ads] SDK unavailable: {error.Message}");
+                return;
+            }
 
-		void OnLevelSetup(LevelData levelData)
-		{
-			restartCount++;
-			CheckRequirements();
-		}
+            gameManager = game;
+            levelManager = levels;
+            game.OnGameOverEvent.AddListener(OnGameOver);
+            levels.OnFinishedLevelEvent.AddListener(OnLevelComplete);
+            game.OnInGameEnterEvent.AddListener(bannerScript.Show);
+            game.OnInGameExitEvent.AddListener(bannerScript.Hide);
+            interstitialScript.Init(UnitId(androidInterstitialId, "demo-interstitial-yandex"), OnShown);
+            bannerScript.Init(UnitId(androidBannerId, "demo-banner-yandex"));
+        }
 
-		void CheckRequirements()
-		{
-			if (gameOverCount >= gameOverRequirement || levelCompleteCount >= levelCompleteRequirement || restartCount >= restartRequirement)
-			{
-				interstitialScript.ShowInterstitial();
-				levelCompleteCount = 0;
-				gameOverCount = 0;
-				restartCount = 0;
-			}
-		}
-	}
+        static string UnitId(string androidId, string demoId)
+        {
+            if (Application.platform == RuntimePlatform.Android && !Debug.isDebugBuild &&
+                !string.IsNullOrWhiteSpace(androidId) && androidId.Trim().StartsWith("R-M-", StringComparison.Ordinal))
+                return androidId.Trim();
+
+            Debug.Log($"[Ads] Test mode: {demoId}");
+            return demoId;
+        }
+
+        void OnGameOver()
+        {
+            losses++;
+            CheckRequirements();
+        }
+
+        void OnLevelComplete(ScoreData _)
+        {
+            wins++;
+            CheckRequirements();
+        }
+
+        void CheckRequirements()
+        {
+            // Never interrupt a throw, restart or level load. Missed slots wait for another result.
+            if (wins < levelCompleteRequirement && losses < gameOverRequirement) return;
+            if (Time.realtimeSinceStartupAsDouble >= nextShowTime)
+                interstitialScript.ShowInterstitial();
+        }
+
+        void OnShown()
+        {
+            wins = losses = 0;
+            nextShowTime = Time.realtimeSinceStartupAsDouble + minimumIntervalSeconds;
+        }
+
+        void OnDestroy()
+        {
+            if (gameManager != null)
+            {
+                gameManager.OnGameOverEvent.RemoveListener(OnGameOver);
+                gameManager.OnInGameEnterEvent.RemoveListener(bannerScript.Show);
+                gameManager.OnInGameExitEvent.RemoveListener(bannerScript.Hide);
+            }
+            if (levelManager != null)
+                levelManager.OnFinishedLevelEvent.RemoveListener(OnLevelComplete);
+        }
+    }
 }

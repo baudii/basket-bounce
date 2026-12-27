@@ -48,7 +48,7 @@ namespace BasketBounce.UI
             ScrollRect scroll = curChild.GetComponent<ScrollRect>();
             scroll.StopMovement();
             if (curChild.TryGetComponent(out UI_LevelSelectMainMenu _))
-                ((RectTransform)curChild.GetChild(0).GetChild(0)).DOAnchorPosY(0, slideDuration);
+                ((RectTransform)curChild.GetChild(0).GetChild(0)).DOAnchorPosY(0, 0.01f).SetDelay(slideDuration);
         }
     }
 }

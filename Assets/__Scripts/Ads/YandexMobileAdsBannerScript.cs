@@ -8,103 +8,93 @@
  */
 
 using System;
+using System.Collections;
 using UnityEngine;
 using YandexMobileAds;
 using YandexMobileAds.Base;
 
 namespace BasketBounce.Ads
 {
-	public class YandexMobileAdsBannerScript : MonoBehaviour
-	{
-		private Banner banner;
+    public class YandexMobileAdsBannerScript : MonoBehaviour
+    {
+        Banner banner;
+        bool visible, loaded;
+        int retries;
 
-		public void Init()
-		{
-			//Sets COPPA restriction for user age under 13
-			MobileAds.SetAgeRestrictedUser(true);
-			// Set sticky banner width
-			// Or set inline banner maximum width and height
-			// BannerAdSize bannerSize = BannerAdSize.InlineSize(GetScreenWidthDp(), 300);
-			BannerAdSize bannerSize = BannerAdSize.StickySize(GetScreenWidthDp());
-			// Replace demo Unit ID 'demo-banner-yandex' with actual Ad Unit ID
-			string adUnitId = "demo-banner-yandex";
+        public void Init(string unitId)
+        {
+            try
+            {
+                int width = ScreenUtils.ConvertPixelsToDp((int)Screen.safeArea.width);
+                banner = new Banner(unitId, BannerAdSize.StickySize(width), AdPosition.BottomCenter);
+                banner.OnAdLoaded += OnLoaded;
+                banner.OnAdFailedToLoad += OnFailed;
+                banner.OnImpression += OnImpression;
+                banner.Hide();
+                RequestBanner();
+            }
+            catch (Exception error)
+            {
+                Debug.LogWarning($"[Ads] Banner unavailable: {error.Message}");
+            }
+        }
 
-			banner = new Banner(adUnitId, bannerSize, AdPosition.BottomCenter);
+        void RequestBanner()
+        {
+            try
+            {
+                banner.LoadAd(new AdRequest.Builder().Build());
+            }
+            catch (Exception error)
+            {
+                Debug.LogWarning($"[Ads] Banner request failed: {error.Message}");
+            }
+        }
 
-			banner.OnAdLoaded += HandleAdLoaded;
-			banner.OnAdFailedToLoad += HandleAdFailedToLoad;
-			banner.OnReturnedToApplication += HandleReturnedToApplication;
-			banner.OnLeftApplication += HandleLeftApplication;
-			banner.OnAdClicked += HandleAdClicked;
-			banner.OnImpression += HandleImpression;
-		}
+        public void Show()
+        {
+            visible = true;
+            if (loaded) banner.Show();
+        }
 
-		public void RequestBanner()
-		{
-			if (banner != null)
-			{
-				banner.Destroy();
-			}
+        public void Hide()
+        {
+            visible = false;
+            if (loaded) banner.Hide();
+        }
 
-			var builder = new AdRequest.Builder();
+        void OnLoaded(object sender, EventArgs args)
+        {
+            Debug.Log("[Ads] Banner loaded");
+            loaded = true;
+            retries = 0;
+            if (visible) banner.Show();
+            else banner.Hide();
+        }
 
-			var request = builder.Build();
+        void OnFailed(object sender, AdFailureEventArgs args)
+        {
+            Debug.LogWarning($"[Ads] Banner load failed: {args.Message}");
+            if (!loaded && retries < 3)
+                StartCoroutine(Retry(++retries));
+        }
 
-			banner.LoadAd(request);
-		}
+        IEnumerator Retry(int attempt)
+        {
+            yield return new WaitForSecondsRealtime(10 * attempt);
+            if (!loaded) RequestBanner();
+        }
 
-		// Example how to get screen width for request
-		private int GetScreenWidthDp()
-		{
-			int screenWidth = (int)Screen.safeArea.width;
-			return ScreenUtils.ConvertPixelsToDp(screenWidth);
-		}
+        void OnImpression(object sender, ImpressionData args) => Debug.Log("[Ads] Banner impression");
 
-		private void DisplayMessage(string message)
-		{
-			message = message + (message.Length == 0 ? "" : "\n--------\n" + message);
-			print(message);
-		}
-
-		#region Banner callback handlers
-
-		public void HandleAdLoaded(object sender, EventArgs args)
-		{
-			DisplayMessage("HandleAdLoaded event received");
-			banner.Show();
-		}
-
-		public void HandleAdFailedToLoad(object sender, AdFailureEventArgs args)
-		{
-			DisplayMessage("HandleAdFailedToLoad event received with message: " + args.Message);
-		}
-
-		public void HandleLeftApplication(object sender, EventArgs args)
-		{
-			DisplayMessage("HandleLeftApplication event received");
-		}
-
-		public void HandleReturnedToApplication(object sender, EventArgs args)
-		{
-			DisplayMessage("HandleReturnedToApplication event received");
-		}
-
-		public void HandleAdLeftApplication(object sender, EventArgs args)
-		{
-			DisplayMessage("HandleAdLeftApplication event received");
-		}
-
-		public void HandleAdClicked(object sender, EventArgs args)
-		{
-			DisplayMessage("HandleAdClicked event received");
-		}
-
-		public void HandleImpression(object sender, ImpressionData impressionData)
-		{
-			var data = impressionData == null ? "null" : impressionData.rawData;
-			DisplayMessage("HandleImpression event received with data: " + data);
-		}
-
-		#endregion
-	}
+        void OnDestroy()
+        {
+            if (banner == null) return;
+            banner.OnAdLoaded -= OnLoaded;
+            banner.OnAdFailedToLoad -= OnFailed;
+            banner.OnImpression -= OnImpression;
+            banner.Destroy();
+            banner = null;
+        }
+    }
 }

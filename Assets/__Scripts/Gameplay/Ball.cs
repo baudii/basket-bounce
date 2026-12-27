@@ -141,7 +141,7 @@ namespace BasketBounce.Gameplay
 			if (IsBallStuck() && !canNotStuck)
 			{
 				currentStuckTime += Time.deltaTime;
-				if (currentStuckTime > (maxStuckTimeCurrent * Mathf.Log(4) / speed) && rb.velocity.y < 1)
+				if (currentStuckTime > (maxStuckTimeCurrent * Mathf.Log(4) / speed) && rb.linearVelocity.y < 1)
 				{
 					// SHOW STACK SCREEN
 					OnStuck?.Invoke();
@@ -156,7 +156,7 @@ namespace BasketBounce.Gameplay
 
 		private void FixedUpdate()
 		{
-			rb.velocity = Vector2.ClampMagnitude(rb.velocity, maxVelocityMagnitude);
+			rb.linearVelocity = Vector2.ClampMagnitude(rb.linearVelocity, maxVelocityMagnitude);
 		}
 
 		void SetState(BallState newState)
@@ -209,7 +209,7 @@ namespace BasketBounce.Gameplay
 #endif
 
 			// вылет с центра transform.position = position + (Vector3)direction * 0.3f;
-			rb.velocity = direction * speed * speedMultiplier;
+			rb.linearVelocity = direction * speed * speedMultiplier;
 			src.PlayOneShot(bouncePadSFX, 0.4f);
 			return true;
 		}
@@ -219,14 +219,15 @@ namespace BasketBounce.Gameplay
 			if (CurrentState != BallState.Roaming)
 				return false;
 
-			if (transform.position.y > maxY)
-			{
-				maxY = transform.position.y + 0.5f;
-				return false;
-			}
+			if (rb.linearVelocity.magnitude < 0.01f)
+				return true;
 
-			return true;
-		}
+			if (transform.position.y <= maxY)
+                return true;
+
+            maxY = transform.position.y + 0.5f;
+            return false;
+        }
 		bool IsBallInScreen()
 		{
 			var screenPos = Cam.WorldToScreenPoint(transform.position);
@@ -246,7 +247,7 @@ namespace BasketBounce.Gameplay
 			lineController.gameObject.SetActive(false);
 			explodeAnimator.gameObject.SetActive(false);
 			reflectionLine.gameObject.SetActive(false);
-			rb.velocity *= 0;
+			rb.linearVelocity *= 0;
 			animator.SetBool("IsRotating", false);
 			animator.speed = 1;
 			OnResetState?.Invoke();
@@ -366,7 +367,7 @@ namespace BasketBounce.Gameplay
 				}
 			}
 
-			rb.velocity = direction.normalized * speed * speedMultiplier;
+			rb.linearVelocity = direction.normalized * speed * speedMultiplier;
 
 			animator.SetBool("IsRotating", true);
 
@@ -386,7 +387,7 @@ namespace BasketBounce.Gameplay
 				return;
 
 			CurrentState = BallState.Dead;
-			rb.velocity *= 0;
+			rb.linearVelocity *= 0;
 
 			if (showDeathAnimation)
 			{
@@ -408,7 +409,7 @@ namespace BasketBounce.Gameplay
 		public int OnFinish()
 		{
 			SetState(BallState.Finished);
-			rb.velocity *= 0;
+			rb.linearVelocity *= 0;
 
 			return bounces;
 		}

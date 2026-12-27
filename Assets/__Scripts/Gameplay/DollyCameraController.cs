@@ -1,4 +1,4 @@
-using Cinemachine;
+
 using UnityEngine;
 using KK.Common;
 using BasketBounce.Gameplay.Levels;
@@ -8,10 +8,10 @@ namespace BasketBounce.Gameplay
 	public class DollyCameraController : MonoBehaviour
 	{
 		[SerializeField] float offsetFromFin;
-		[SerializeField] CinemachineSmoothPath dolly;
-		[SerializeField] CinemachineVirtualCamera cvc;
+		[SerializeField] Unity.Cinemachine.CinemachineSmoothPath dolly;
+		[SerializeField] Unity.Cinemachine.CinemachineVirtualCamera cvc;
 
-		CinemachineTrackedDolly ctd;
+		Unity.Cinemachine.CinemachineTrackedDolly ctd;
 		Transform followTarget;
 		LevelManager levelManager;
 
@@ -22,15 +22,15 @@ namespace BasketBounce.Gameplay
 			this.followTarget = followTarget;
 			this.levelManager = levelManager;
 			
-			var waypoints = new CinemachineSmoothPath.Waypoint[2];
-			waypoints[0] = new CinemachineSmoothPath.Waypoint();
+			var waypoints = new Unity.Cinemachine.CinemachineSmoothPath.Waypoint[2];
+			waypoints[0] = new Unity.Cinemachine.CinemachineSmoothPath.Waypoint();
 			waypoints[0].position = Vector3.zero.WhereY(2);
-			waypoints[1] = new CinemachineSmoothPath.Waypoint();
+			waypoints[1] = new Unity.Cinemachine.CinemachineSmoothPath.Waypoint();
 			waypoints[1].position = Vector3.zero.WhereY(2 + 0.001f);
 
 			dolly.m_Waypoints = waypoints;
 
-			ctd = cvc.GetCinemachineComponent<CinemachineTrackedDolly>();
+			ctd = cvc.GetCinemachineComponent<Unity.Cinemachine.CinemachineTrackedDolly>();
 
 			this.levelManager.OnLevelSetupEvent.AddListener(OnLevelSetup);
 
@@ -70,7 +70,7 @@ namespace BasketBounce.Gameplay
 		public void ResetDollyPathPos()
 		{
 			if (ctd == null)
-				ctd = cvc.GetCinemachineComponent<CinemachineTrackedDolly>();
+				ctd = cvc.GetCinemachineComponent<Unity.Cinemachine.CinemachineTrackedDolly>();
 
 			cvc.gameObject.SetActive(false);
 			ctd.m_PathPosition = 0;

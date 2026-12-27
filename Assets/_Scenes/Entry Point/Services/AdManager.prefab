@@ -70,7 +70,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6777a2d1a057d7c4da3f7f85aa8d8a23, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  restartRequirement: 7
+  androidBannerId:
+  androidInterstitialId:
+  minimumIntervalSeconds: 90
   gameOverRequirement: 3
   levelCompleteRequirement: 3
   interstitialScript: {fileID: 1728377328994584587}

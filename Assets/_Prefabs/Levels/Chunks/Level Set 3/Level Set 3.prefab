@@ -46,6 +46,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   chunks:
   - {fileID: 6576593262867819624, guid: b024e37e383320d4083208b764137668, type: 3}
-  chunkSize: 10
-  levelSetId: 1
+  - {fileID: 8193630049774203250, guid: 9bd3114a4be816f468a28d4020da7cd8, type: 3}
+  - {fileID: 6057831060968251923, guid: efbe8c2082fea3b419e002c59ae893e7, type: 3}
+  levelSetId: 2
   LevelSetName: Cabinet

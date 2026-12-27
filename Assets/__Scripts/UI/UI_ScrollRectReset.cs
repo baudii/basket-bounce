@@ -6,9 +6,9 @@ namespace BasketBounce.UI
     public class UI_ScrollRectReset : MonoBehaviour
     {
 		[SerializeField] ScrollRect scrollRect;
+		[SerializeField, Range(0,1)] float resetValue;
 #if UNITY_EDITOR
 		[SerializeField] bool validate;
-		[SerializeField, Range(0,1)] float resetValue;
 		private void OnValidate()
 		{
 			if (validate)

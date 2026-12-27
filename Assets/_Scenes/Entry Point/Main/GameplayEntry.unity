@@ -130,9 +130,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3268613373933519458, guid: 96cb2af38285d1245bb4b14d16880845, type: 3}
+      propertyPath: maxLength
+      value: 18
+      objectReference: {fileID: 0}
     - target: {fileID: 4161727314985221129, guid: 96cb2af38285d1245bb4b14d16880845, type: 3}
       propertyPath: m_Name
       value: Reflection laser
+      objectReference: {fileID: 0}
+    - target: {fileID: 4161727314985221129, guid: 96cb2af38285d1245bb4b14d16880845, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6563065388703837957, guid: 96cb2af38285d1245bb4b14d16880845, type: 3}
       propertyPath: m_LocalPosition.x
@@ -547,6 +555,7 @@ MonoBehaviour:
   reflectionLine: {fileID: 412525386}
   gestureDetector: {fileID: 1005230298}
   eventSystem: {fileID: 742768148}
+  adManagerPrefab: {fileID: 8523456319359508125, guid: 907fb063355370244adfbc61359f4f7b, type: 3}
 --- !u!1001 &1209596150
 PrefabInstance:
   m_ObjectHideFlags: 0

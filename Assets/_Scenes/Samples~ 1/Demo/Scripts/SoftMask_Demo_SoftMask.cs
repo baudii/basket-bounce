@@ -27,8 +27,8 @@ namespace Coffee.UISoftMask.Demos
         public void SetTransformSensitivity(int index)
         {
             var values =
-                (UISoftMaskProjectSettings.TransformSensitivity[])Enum.GetValues(
-                    typeof(UISoftMaskProjectSettings.TransformSensitivity));
+                (TransformSensitivity[])Enum.GetValues(
+                    typeof(TransformSensitivity));
             UISoftMaskProjectSettings.transformSensitivity = values[index];
         }
 

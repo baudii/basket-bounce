@@ -8,115 +8,128 @@
  */
 
 using System;
+using System.Collections;
 using UnityEngine;
 using YandexMobileAds;
 using YandexMobileAds.Base;
 
 namespace BasketBounce.Ads
 {
-	public class YandexMobileAdsInterstitialScript : MonoBehaviour
-	{
-		private InterstitialAdLoader interstitialAdLoader;
-		private Interstitial interstitial;
+    public class YandexMobileAdsInterstitialScript : MonoBehaviour
+    {
+        InterstitialAdLoader loader;
+        Interstitial ad;
+        AdRequestConfiguration request;
+        Action onShown;
+        bool showing, loading;
+        int retries;
 
-		public void Awake()
-		{
-			interstitialAdLoader = new InterstitialAdLoader();
-			interstitialAdLoader.OnAdLoaded += HandleAdLoaded;
-			interstitialAdLoader.OnAdFailedToLoad += HandleAdFailedToLoad;
-		}
+        public void Init(string unitId, Action shown)
+        {
+            try
+            {
+                onShown = shown;
+                request = new AdRequestConfiguration.Builder(unitId).Build();
+                loader = new InterstitialAdLoader();
+                loader.OnAdLoaded += OnLoaded;
+                loader.OnAdFailedToLoad += OnLoadFailed;
+                RequestInterstitial();
+            }
+            catch (Exception error)
+            {
+                Debug.LogWarning($"[Ads] Interstitial unavailable: {error.Message}");
+            }
+        }
 
-		public void RequestInterstitial()
-		{
-			//Sets COPPA restriction for user age under 13
-			MobileAds.SetAgeRestrictedUser(true);
+        void RequestInterstitial()
+        {
+            if (loader == null || loading || ad != null) return;
+            try
+            {
+                loading = true;
+                loader.LoadAd(request);
+            }
+            catch (Exception error)
+            {
+                loading = false;
+                Debug.LogWarning($"[Ads] Interstitial request failed: {error.Message}");
+            }
+        }
 
-			// Replace demo Unit ID 'demo-interstitial-yandex' with actual Ad Unit ID
-			string adUnitId = "demo-interstitial-yandex";
+        void OnLoaded(object sender, InterstitialAdLoadedEventArgs args)
+        {
+            loading = false;
+            retries = 0;
+            ad = args.Interstitial;
+            ad.OnAdShown += OnShown;
+            ad.OnAdDismissed += OnDismissed;
+            ad.OnAdFailedToShow += OnShowFailed;
+            ad.OnAdImpression += OnImpression;
+            Debug.Log("[Ads] Interstitial loaded");
+        }
 
-			if (interstitial != null)
-			{
-				interstitial.Destroy();
-			}
+        void OnLoadFailed(object sender, AdFailedToLoadEventArgs args)
+        {
+            loading = false;
+            Debug.LogWarning($"[Ads] Interstitial load failed: {args.Message}");
+            if (retries < 3)
+                StartCoroutine(Retry(++retries));
+        }
 
-			interstitialAdLoader.LoadAd(CreateAdRequest(adUnitId));
-			DisplayMessage("Interstitial is requested");
-		}
+        IEnumerator Retry(int attempt)
+        {
+            yield return new WaitForSecondsRealtime(10 * attempt);
+            RequestInterstitial();
+        }
 
-		public void ShowInterstitial()
-		{
-			if (interstitial == null)
-			{
-				DisplayMessage("Interstitial is not ready yet");
-				return;
-			}
+        public void ShowInterstitial()
+        {
+            if (showing || ad == null) return;
+            try
+            {
+                showing = true;
+                ad.Show();
+            }
+            catch (Exception error)
+            {
+                Debug.LogWarning($"[Ads] Interstitial show failed: {error.Message}");
+                Reload();
+            }
+        }
 
-			interstitial.OnAdClicked += HandleAdClicked;
-			interstitial.OnAdShown += HandleAdShown;
-			interstitial.OnAdFailedToShow += HandleAdFailedToShow;
-			interstitial.OnAdImpression += HandleImpression;
-			interstitial.OnAdDismissed += HandleAdDismissed;
+        void OnShown(object sender, EventArgs args)
+        {
+            Debug.Log("[Ads] Interstitial shown");
+            onShown();
+        }
 
-			interstitial.Show();
-		}
+        void OnImpression(object sender, ImpressionData args) => Debug.Log("[Ads] Interstitial impression");
 
-		private AdRequestConfiguration CreateAdRequest(string adUnitId)
-		{
-			return new AdRequestConfiguration.Builder(adUnitId).Build();
-		}
+        void OnDismissed(object sender, EventArgs args) => Reload();
 
-		private void DisplayMessage(string message)
-		{
-			message = message + (message.Length == 0 ? "" : "\n--------\n" + message);
-			print(message);
-		}
+        void OnShowFailed(object sender, AdFailureEventArgs args)
+        {
+            Debug.LogWarning($"[Ads] Interstitial show failed: {args.Message}");
+            Reload();
+        }
 
-		#region Interstitial request callback handlers
-		public void HandleAdLoaded(object sender, InterstitialAdLoadedEventArgs args)
-		{
-			DisplayMessage("HandleAdLoaded event received");
+        void Reload()
+        {
+            showing = false;
+            ad.Destroy();
+            ad = null;
+            RequestInterstitial();
+        }
 
-			interstitial = args.Interstitial;
-		}
-
-		public void HandleAdFailedToLoad(object sender, AdFailedToLoadEventArgs args)
-		{
-			DisplayMessage($"HandleAdFailedToLoad event received with message: {args.Message}");
-			RequestInterstitial();
-		}
-		#endregion
-
-		#region Interstitial load callback handlers
-		public void HandleAdClicked(object sender, EventArgs args)
-		{
-			DisplayMessage("HandleAdClicked event received");
-		}
-
-		public void HandleAdShown(object sender, EventArgs args)
-		{
-			DisplayMessage("HandleAdShown event received");
-		}
-
-		public void HandleAdDismissed(object sender, EventArgs args)
-		{
-			DisplayMessage("HandleAdDismissed event received");
-
-			interstitial.Destroy();
-			interstitial = null;
-			RequestInterstitial();
-		}
-
-		public void HandleImpression(object sender, ImpressionData impressionData)
-		{
-			var data = impressionData == null ? "null" : impressionData.rawData;
-			DisplayMessage($"HandleImpression event received with data: {data}");
-		}
-
-		public void HandleAdFailedToShow(object sender, AdFailureEventArgs args)
-		{
-			DisplayMessage($"HandleAdFailedToShow event received with message: {args.Message}");
-		}
-
-		#endregion
-	}
+        void OnDestroy()
+        {
+            if (loader != null)
+            {
+                loader.OnAdLoaded -= OnLoaded;
+                loader.OnAdFailedToLoad -= OnLoadFailed;
+                if (loading) loader.CancelLoading();
+            }
+            ad?.Destroy();
+        }
+    }
 }

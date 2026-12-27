@@ -1,13 +1,14 @@
-using System;
-using UnityEngine;
-using UnityEngine.Events;
-using BasketBounce.Systems;
 using BasketBounce.Models;
-using UnityEngine.AddressableAssets;
+using BasketBounce.Systems;
 using KK.Common;
-using System.Threading.Tasks;
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using UnityEngine;
+using UnityEngine.AddressableAssets;
+using UnityEngine.Events;
 
 namespace BasketBounce.Gameplay.Levels
 {
@@ -39,6 +40,54 @@ namespace BasketBounce.Gameplay.Levels
 		[HideInInspector]
 		public IList<GameObject> levelSetPrefabs;
 
+#if UNITY_EDITOR
+        void CheckDuplicateLevels()
+		{
+            Dictionary<string, string> ids = new();
+            StringBuilder levelDataString = new();
+            foreach (Transform levelSet in transform)
+            {
+                foreach (Transform levelChunk in levelSet)
+                {
+                    int levelNum = 0;
+                    foreach (Transform levelData in levelChunk)
+                    {
+                        if (levelNum > 0 && levelNum % 5 == 0)
+                        {
+                            Check(ids, levelSet, levelChunk, levelDataString.ToString());
+                            levelDataString.Clear();
+                        }
+
+                        foreach (Transform levelItem in levelData)
+                        {
+                            levelDataString.Append(levelItem.name[0]);
+                        }
+
+                        levelNum++;
+                    }
+
+                    Check(ids, levelSet, levelChunk, levelDataString.ToString());
+                    levelDataString.Clear();
+                }
+            }
+        }
+		void Check(Dictionary<string, string> ids, Transform levelSet, Transform levelChunk, string key)
+		{
+            string pointer = $"{levelSet.name}->{levelChunk.name}";
+            if (ids.TryGetValue(key, out string val))
+            {
+                this.Log("------- Found -------");
+                this.Log(key);
+                this.Log(val);
+                this.Log(pointer);
+            }
+            else
+            {
+                ids.Add(key, pointer);
+            }
+        }
+
+#endif
 		public async Task Init(GameManager gameManager)
 		{
 			this.gameManager = gameManager;

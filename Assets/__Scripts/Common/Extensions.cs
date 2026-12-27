@@ -129,22 +129,39 @@ namespace KK.Common
 		/// <param name="message">Log messages</param>
 		public static void Log(this object callerContext, params object[] messages)
 		{
-			string log = Utils.GetLogWithContext(callerContext.GetType().Name, messages);
-			Debug.Log(log);
+			LogHelper(callerContext, LogType.Log, messages);
 		}
 		/// <summary> Logs out a message to the Console in format: "[callerScript]: message" </summary>
 		/// <param name="message">Log messages</param>
 		public static void LogError(this object callerContext, params object[] messages)
 		{
-			string log = Utils.GetLogWithContext(callerContext.GetType().Name, messages);
-			Debug.LogError(log);
+			LogHelper(callerContext, LogType.Error, messages);
 		}
 		/// <summary> Logs out a message to the Console in format: "[callerScript]: message" </summary>
 		/// <param name="messages">Log messages</param>
 		public static void LogWarning(this object callerContext, params object[] messages)
 		{
+			LogHelper(callerContext, LogType.Warning, messages);
+		}
+
+		private static void LogHelper(this object callerContext, LogType logType, params object[] messages)
+		{
 			string log = Utils.GetLogWithContext(callerContext.GetType().Name, messages);
-			Debug.LogWarning(log);
+
+			switch (logType)
+			{
+				case LogType.Log:
+					Debug.Log(log);
+					break;
+				case LogType.Warning:
+					Debug.LogWarning(log);
+					break;
+				case LogType.Error:
+					Debug.LogError(log);
+					break;
+				default:
+					throw new ArgumentException($"Unknown log type: {logType}");
+			}
 		}
 
 		#endregion

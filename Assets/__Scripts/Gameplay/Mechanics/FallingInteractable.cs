@@ -1,15 +1,19 @@
 using BasketBounce.DOTweenComponents;
 using BasketBounce.Systems;
 using KK.Common;
-using UnityEditor;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
+using UnityEngine.Events;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace BasketBounce.Gameplay
 {
 	[RequireComponent(typeof(Rigidbody2D))]
-	public class FallingInteractable : MonoBehaviour, IResetableItem, ILevelValidator
+	public class FallingInteractable : MonoBehaviour, IResetableItem
+#if UNITY_EDITOR
+        , ILevelValidator
+#endif
 	{
 		[SerializeField] Rigidbody2D rb;
 		[SerializeField] SimpleMoveTween simpleMoveTween;
@@ -17,7 +21,6 @@ namespace BasketBounce.Gameplay
 		[SerializeField] int blocksUnder;
 		[SerializeField] float minFallTime = 0.5f;
 		Vector3 initialPosition;
-
 
 		bool isFalling;
 		bool hasFallen;
@@ -46,7 +49,7 @@ namespace BasketBounce.Gameplay
 			if (Time.time - startTime < 0.5f)
 				return;
 
-			if (rb.velocity.magnitude > 3)
+			if (rb.linearVelocity.magnitude > 3)
 			{
 				fallenTime = null;
 
@@ -64,7 +67,7 @@ namespace BasketBounce.Gameplay
 				if (Time.time - fallenTime.Value >= minFallTime)
 				{
 					rb.isKinematic = true;
-					rb.velocity = Vector3.zero;
+					rb.linearVelocity = Vector3.zero;
 					hasFallen = true;
 				}
 			}

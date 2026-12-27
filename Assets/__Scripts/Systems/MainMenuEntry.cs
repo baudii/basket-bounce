@@ -44,14 +44,11 @@ namespace BasketBounce.Systems
 
 			foreach (var item in root)
 			{
-				if (item.TryGetComponent(out IInitializable initializable))
+				if (item.name == "Canvas" && item.TryGetComponent(out IInitializable initializable))
 				{
-					if (item.name == "Canvas")
-					{
-						initializable.Init();
-						break;
-					}
-				}
+                    initializable.Init();
+                    break;
+                }
 			}
 
 			gameManager.OnSubmitLevel += SubmitLevelSet;
