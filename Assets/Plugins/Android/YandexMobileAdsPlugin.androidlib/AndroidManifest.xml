@@ -1,1 +1,7 @@
-<manifest package="com.yandex.mobile.ads.unity" />
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          package="com.basketbounce.ads.config">
+    <application>
+        <meta-data android:name="@string/yandex_mobileads_age_restricted_user"
+                   android:value="true" />
+    </application>
+</manifest>

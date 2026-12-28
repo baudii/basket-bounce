@@ -18,6 +18,7 @@ namespace BasketBounce.Ads
     public class YandexMobileAdsBannerScript : MonoBehaviour
     {
         Banner banner;
+        AdRequest request;
         bool visible, loaded;
         int retries;
 
@@ -26,7 +27,8 @@ namespace BasketBounce.Ads
             try
             {
                 int width = ScreenUtils.ConvertPixelsToDp((int)Screen.safeArea.width);
-                banner = new Banner(unitId, BannerAdSize.StickySize(width), AdPosition.BottomCenter);
+                request = new AdRequest(unitId);
+                banner = new Banner(BannerAdSize.Sticky(width), AdPosition.BottomCenter);
                 banner.OnAdLoaded += OnLoaded;
                 banner.OnAdFailedToLoad += OnFailed;
                 banner.OnImpression += OnImpression;
@@ -43,7 +45,7 @@ namespace BasketBounce.Ads
         {
             try
             {
-                banner.LoadAd(new AdRequest.Builder().Build());
+                banner.LoadAd(request);
             }
             catch (Exception error)
             {

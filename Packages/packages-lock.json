@@ -9,6 +9,13 @@
       },
       "hash": "28eae66cb37c4bcd9a5bcfaa740789973a775ab3"
     },
+    "com.google.external-dependency-manager": {
+      "version": "1.2.190",
+      "depth": 0,
+      "source": "registry",
+      "dependencies": {},
+      "url": "https://package.openupm.com"
+    },
     "com.unity.2d.sprite": {
       "version": "1.0.0",
       "depth": 0,
@@ -221,6 +228,22 @@
         "com.unity.modules.ui": "1.0.0",
         "com.unity.modules.imgui": "1.0.0"
       }
+    },
+    "com.yandex.mobileads": {
+      "version": "8.8.0",
+      "depth": 0,
+      "source": "registry",
+      "dependencies": {
+        "com.yandex.mobileads.appmetrica.adrevenue.adapter": "1.0.0"
+      },
+      "url": "https://package.openupm.com"
+    },
+    "com.yandex.mobileads.appmetrica.adrevenue.adapter": {
+      "version": "1.0.0",
+      "depth": 1,
+      "source": "registry",
+      "dependencies": {},
+      "url": "https://package.openupm.com"
     },
     "xyz.candycoded.hapticfeedback": {
       "version": "https://github.com/CandyCoded/HapticFeedback.git#v1.0.3",

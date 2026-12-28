@@ -26,16 +26,18 @@ namespace BasketBounce.Ads
         {
             if (gameManager != null) return;
 
+            // Android reads the age restriction from the manifest before SDK auto-initialization.
+#if UNITY_IOS
             try
             {
-                // Preserve the project's existing restriction on personal data collection.
-                MobileAds.SetAgeRestrictedUser(true);
+                YandexAds.SetAgeRestricted(true);
             }
             catch (Exception error)
             {
                 Debug.LogWarning($"[Ads] SDK unavailable: {error.Message}");
                 return;
             }
+#endif
 
             gameManager = game;
             levelManager = levels;

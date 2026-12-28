@@ -1,5 +1,13 @@
 # РСЯ в Basket Bounce на Android
 
+## Как подключён SDK
+
+Проект использует Android API 36 для компиляции и целевой версии. Минимальная версия осталась API 26. Unity Package Manager загружает Yandex Mobile Ads 8.8.0 и External Dependency Manager 1.2.190 из OpenUPM. Версии закреплены в [manifest.json](../Packages/manifest.json). Повторный импорт через `.unitypackage` создаст дубликаты классов.
+
+На Android SDK запускается автоматически при старте приложения. Возрастное ограничение для всех пользователей задано в [AndroidManifest.xml](../Assets/Plugins/Android/YandexMobileAdsPlugin.androidlib/AndroidManifest.xml) через `@string/yandex_mobileads_age_restricted_user`. Так настройка действует уже при инициализации SDK, до открытия первого уровня. При обновлении плагина проверь наличие этой записи со значением `true` в итоговом манифесте APK. См. [инструкцию Яндекса по инициализации](https://ads.yandex.com/helpcenter/ru/dev/android/quick-start).
+
+После обновления пакета выполни **Assets → External Dependency Manager → Android Resolver → Force Resolve**. Проверь версии в Gradle и наличие репозитория `https://ads.maven.yandex.net/`. AppMetrica входит в зависимости рекламного SDK. События прохождения уровней отдельно не подключены.
+
 ## Как проверить рекламу
 
 1. Собери APK с флагом **Development Build** и запусти на Android с доступом в интернет. В Play Mode Unity реклама отключена. Для проверки демоблоков регистрация в РСЯ не нужна.
@@ -20,7 +28,7 @@ adb logcat | Select-String '\[Ads\]|YandexAds'
 2. [Добавь Android-приложение](https://ads.yandex.com/helpcenter/ru/monetization/app/add), если его ещё нет. В разделе **Реклама в приложениях → Блоки** найди или создай [баннер](https://ads.yandex.com/helpcenter/ru/monetization/ad-unit/banner) и [межстраничный блок](https://ads.yandex.com/helpcenter/ru/monetization/ad-unit/interstitial) для этого же приложения.
 3. Открой [AdManager.prefab](../Assets/_Scenes/Entry%20Point/Services/AdManager.prefab). В компоненте Ad Manager заполни **Android Banner Id** и **Android Interstitial Id** соответствующими значениями вида `R-M-XXXXXX-Y`. Не перепутай их с ID приложения. Проверь оба поля до выпуска.
 4. Собери версию без **Development Build**. В Android-релизе каждый формат с пустым ID или без префикса `R-M-` останется в деморежиме. В Development Build и на iOS оба формата всегда тестовые.
-5. До публикации проверь соответствие возрастных настроек и политики конфиденциальности аудитории игры. В проекте сохранён прежний флаг `SetAgeRestrictedUser(true)`. Проверь статус приложения и договора в РСЯ. Для реальных показов нужны публикация, подтверждение доступа и модерация.
+5. До публикации проверь соответствие возрастных настроек и политики конфиденциальности аудитории игры. Проверь статус приложения и договора в РСЯ. Для реальных показов нужны публикация, подтверждение доступа и модерация.
 
 ## Как оценить доход
 

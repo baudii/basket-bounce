@@ -19,7 +19,7 @@ namespace BasketBounce.Ads
     {
         InterstitialAdLoader loader;
         Interstitial ad;
-        AdRequestConfiguration request;
+        AdRequest request;
         Action onShown;
         bool showing, loading;
         int retries;
@@ -29,10 +29,8 @@ namespace BasketBounce.Ads
             try
             {
                 onShown = shown;
-                request = new AdRequestConfiguration.Builder(unitId).Build();
+                request = new AdRequest(unitId);
                 loader = new InterstitialAdLoader();
-                loader.OnAdLoaded += OnLoaded;
-                loader.OnAdFailedToLoad += OnLoadFailed;
                 RequestInterstitial();
             }
             catch (Exception error)
@@ -47,7 +45,7 @@ namespace BasketBounce.Ads
             try
             {
                 loading = true;
-                loader.LoadAd(request);
+                loader.LoadAd(request, OnLoaded, OnLoadFailed);
             }
             catch (Exception error)
             {
@@ -56,11 +54,16 @@ namespace BasketBounce.Ads
             }
         }
 
-        void OnLoaded(object sender, InterstitialAdLoadedEventArgs args)
+        void OnLoaded(Interstitial loadedAd)
         {
+            if (!this)
+            {
+                loadedAd.Destroy();
+                return;
+            }
             loading = false;
             retries = 0;
-            ad = args.Interstitial;
+            ad = loadedAd;
             ad.OnAdShown += OnShown;
             ad.OnAdDismissed += OnDismissed;
             ad.OnAdFailedToShow += OnShowFailed;
@@ -68,8 +71,9 @@ namespace BasketBounce.Ads
             Debug.Log("[Ads] Interstitial loaded");
         }
 
-        void OnLoadFailed(object sender, AdFailedToLoadEventArgs args)
+        void OnLoadFailed(AdFailedToLoadEventArgs args)
         {
+            if (!this) return;
             loading = false;
             Debug.LogWarning($"[Ads] Interstitial load failed: {args.Message}");
             if (retries < 3)
@@ -123,12 +127,7 @@ namespace BasketBounce.Ads
 
         void OnDestroy()
         {
-            if (loader != null)
-            {
-                loader.OnAdLoaded -= OnLoaded;
-                loader.OnAdFailedToLoad -= OnLoadFailed;
-                if (loading) loader.CancelLoading();
-            }
+            if (loading) loader.CancelLoading();
             ad?.Destroy();
         }
     }

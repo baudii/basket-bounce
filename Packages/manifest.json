@@ -1,6 +1,17 @@
 {
+  "scopedRegistries": [
+    {
+      "name": "OpenUPM",
+      "url": "https://package.openupm.com",
+      "scopes": [
+        "com.google.external-dependency-manager",
+        "com.yandex.mobileads"
+      ]
+    }
+  ],
   "dependencies": {
     "com.coffee.softmask-for-ugui": "https://github.com/mob-sakai/SoftMaskForUGUI.git?path=Packages/src",
+    "com.google.external-dependency-manager": "1.2.190",
     "com.unity.2d.sprite": "1.0.0",
     "com.unity.addressables": "4.2.0",
     "com.unity.ai.assistant": "2.23.0-pre.2",
@@ -13,6 +24,7 @@
     "com.unity.test-framework": "1.9.0",
     "com.unity.timeline": "6.7.0",
     "com.unity.ugui": "2.7.0",
+    "com.yandex.mobileads": "8.8.0",
     "xyz.candycoded.hapticfeedback": "https://github.com/CandyCoded/HapticFeedback.git#v1.0.3",
     "com.unity.modules.accessibility": "1.0.0",
     "com.unity.modules.adaptiveperformance": "1.0.0",
