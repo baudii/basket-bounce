@@ -68,6 +68,10 @@ sysinfo.txt
 # Crashlytics generated file
 crashlytics-build.properties
 
+# Local AppMetrica SDK keys
+/Assets/Resources/AppMetricaKey.txt*
+/Assets/Resources/AppMetricaTestKey.txt*
+
 # Packed Addressables
 /[Aa]ssets/[Aa]ddressable[Aa]ssets[Dd]ata/*/*.bin*
 

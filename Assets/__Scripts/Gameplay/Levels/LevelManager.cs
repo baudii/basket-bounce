@@ -56,6 +56,7 @@ namespace BasketBounce.Gameplay.Levels
 
 		public void CloseSet()
 		{
+			GameAnalytics.LeaveLevel();
 			if (CurrentLevelData != null)
 				CurrentLevelData.gameObject.SetActive(false);
 			if (currentLevelSet != null)
@@ -75,6 +76,7 @@ namespace BasketBounce.Gameplay.Levels
 			next.LevelNum = index;
 			next.gameObject.SetActive(true);
 			next.Init();
+			GameAnalytics.StartLevel(currentLevelSet.LevelSetName, index + 1);
 			OnLevelSetupEvent.Invoke(next);
 			if (PlayerPrefs.GetInt(GetEarnedStarsKey(index, LevelSetId)) == 0)
 				next.OnFirstTimeLoad();
@@ -84,6 +86,7 @@ namespace BasketBounce.Gameplay.Levels
 
 		public void Restart()
 		{
+			GameAnalytics.Restart();
 			CurrentLevelData.ResetLevel();
 			OnLevelSetupEvent.Invoke(CurrentLevelData);
 			game.ResumeGame();
@@ -91,6 +94,7 @@ namespace BasketBounce.Gameplay.Levels
 
 		public void OnFinishedLevel(ScoreData scoreData)
 		{
+			GameAnalytics.Complete(scoreData.stars, scoreData.bounces);
 			TrySaveStars(scoreData.stars);
 			int unlockedSet = LevelSetId;
 			if (CurrentLevel + 1 < currentLevelSet.LevelCount)

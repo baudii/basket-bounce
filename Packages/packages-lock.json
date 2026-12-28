@@ -245,6 +245,15 @@
       "dependencies": {},
       "url": "https://package.openupm.com"
     },
+    "io.appmetrica.analytics": {
+      "version": "6.10.0",
+      "depth": 0,
+      "source": "registry",
+      "dependencies": {
+        "com.google.external-dependency-manager": "1.2.187"
+      },
+      "url": "https://package.openupm.com"
+    },
     "xyz.candycoded.hapticfeedback": {
       "version": "https://github.com/CandyCoded/HapticFeedback.git#v1.0.3",
       "depth": 0,

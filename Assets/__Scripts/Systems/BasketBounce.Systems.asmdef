@@ -2,6 +2,7 @@
     "name": "BasketBounce.Systems",
     "rootNamespace": "BasketBounce.Systems",
     "references": [
+        "GUID:a233deefe8df840f48e0648f292d73f8",
         "GUID:07f86cff6f088e3439f11d0262ad3915",
         "GUID:4307f53044263cf4b835bd812fc161a4",
         "GUID:e990c6d3770ac6b4e911746e2b03c2a3",

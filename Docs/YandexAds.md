@@ -6,7 +6,7 @@
 
 На Android SDK запускается автоматически при старте приложения. Возрастное ограничение для всех пользователей задано в [AndroidManifest.xml](../Assets/Plugins/Android/YandexMobileAdsPlugin.androidlib/AndroidManifest.xml) через `@string/yandex_mobileads_age_restricted_user`. Так настройка действует уже при инициализации SDK, до открытия первого уровня. При обновлении плагина проверь наличие этой записи со значением `true` в итоговом манифесте APK. См. [инструкцию Яндекса по инициализации](https://ads.yandex.com/helpcenter/ru/dev/android/quick-start).
 
-После обновления пакета выполни **Assets → External Dependency Manager → Android Resolver → Force Resolve**. Проверь версии в Gradle и наличие репозитория `https://ads.maven.yandex.net/`. AppMetrica входит в зависимости рекламного SDK. События прохождения уровней отдельно не подключены.
+После обновления пакета выполни **Assets → External Dependency Manager → Android Resolver → Force Resolve**. Проверь версии в Gradle и наличие репозитория `https://ads.maven.yandex.net/`. Для [игровых событий](AppMetrica.md) подключён плагин AppMetrica Unity. В шаблоне Gradle он запрашивает `io.appmetrica.analytics:analytics` версии 8.4.1. Yandex Mobile Ads 8.8.0 требует версию не ниже 8.5.1 и ниже 9.0.0. В проверенной Android-сборке Gradle выбрал 8.5.1.
 
 ## Как проверить рекламу
 

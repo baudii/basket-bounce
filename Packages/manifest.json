@@ -5,7 +5,8 @@
       "url": "https://package.openupm.com",
       "scopes": [
         "com.google.external-dependency-manager",
-        "com.yandex.mobileads"
+        "com.yandex.mobileads",
+        "io.appmetrica.analytics"
       ]
     }
   ],
@@ -25,6 +26,7 @@
     "com.unity.timeline": "6.7.0",
     "com.unity.ugui": "2.7.0",
     "com.yandex.mobileads": "8.8.0",
+    "io.appmetrica.analytics": "6.10.0",
     "xyz.candycoded.hapticfeedback": "https://github.com/CandyCoded/HapticFeedback.git#v1.0.3",
     "com.unity.modules.accessibility": "1.0.0",
     "com.unity.modules.adaptiveperformance": "1.0.0",

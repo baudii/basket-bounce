@@ -9,6 +9,7 @@
 
 using System;
 using System.Collections;
+using BasketBounce.Systems;
 using UnityEngine;
 using YandexMobileAds;
 using YandexMobileAds.Base;
@@ -87,7 +88,11 @@ namespace BasketBounce.Ads
             if (!loaded) RequestBanner();
         }
 
-        void OnImpression(object sender, ImpressionData args) => Debug.Log("[Ads] Banner impression");
+        void OnImpression(object sender, ImpressionData args)
+        {
+            Debug.Log("[Ads] Banner impression");
+            GameAnalytics.BannerImpression();
+        }
 
         void OnDestroy()
         {

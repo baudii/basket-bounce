@@ -9,6 +9,7 @@
 
 using System;
 using System.Collections;
+using BasketBounce.Systems;
 using UnityEngine;
 using YandexMobileAds;
 using YandexMobileAds.Base;
@@ -107,9 +108,17 @@ namespace BasketBounce.Ads
             onShown();
         }
 
-        void OnImpression(object sender, ImpressionData args) => Debug.Log("[Ads] Interstitial impression");
+        void OnImpression(object sender, ImpressionData args)
+        {
+            Debug.Log("[Ads] Interstitial impression");
+            GameAnalytics.InterstitialImpression();
+        }
 
-        void OnDismissed(object sender, EventArgs args) => Reload();
+        void OnDismissed(object sender, EventArgs args)
+        {
+            GameAnalytics.InterstitialClosed();
+            Reload();
+        }
 
         void OnShowFailed(object sender, AdFailureEventArgs args)
         {

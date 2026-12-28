@@ -29,7 +29,9 @@ namespace BasketBounce.Systems
 
         public void GameOver()
         {
-            if (IsPlaying) OnGameOverEvent.Invoke();
+            if (!IsPlaying) return;
+            GameAnalytics.Fail();
+            OnGameOverEvent.Invoke();
         }
     }
 }
