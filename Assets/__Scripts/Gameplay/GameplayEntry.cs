@@ -23,7 +23,7 @@ namespace BasketBounce.Gameplay
 
 		public void Init(GameManager gameManager, LevelManager levelManager)
 		{
-			gestureDetector.Init(gameManager, eventSystem);
+			gestureDetector.Init(gameManager, eventSystem, dolly.TrySkipIntro);
 			ball.Init(gameManager, levelManager, gestureDetector, reflectionLine);
 			dolly.Init(levelManager, ball.transform);
 			finishIconHelper.Init(levelManager);

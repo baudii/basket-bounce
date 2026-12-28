@@ -2,6 +2,7 @@ using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using BasketBounce.Gameplay;
 using BasketBounce.Systems;
 using KK.Common;
 namespace BasketBounce.UI
@@ -23,31 +24,30 @@ namespace BasketBounce.UI
 		float initialAlpha;
 		// float initialTextXPos; - old
 
-		GestureDetector gestureDetector;
+		GameplayEntry gameplay;
 		bool isShowingLevelSetName;
-		public void Init(GestureDetector gestures)
+		public void Init(GameplayEntry gameplay)
 		{
-			// initialTextXPos = textRect.localPosition.x; - old
-			gestureDetector = gestures;
+			this.gameplay = gameplay;
 			levelTextField.DOFade(0, 0);
 			headerTextField.DOFade(0, 0);
 			levelSetTextField.DOFade(0, 0);
             initialAlpha = target.color.a;
-			gestureDetector.OnDragStart += SlowStop;
+			gameplay.Gestures.OnPress += SlowStop;
 		}
 
 		private void OnDestroy()
 		{
-			if (gestureDetector != null)
+			if (gameplay != null)
 			{
-				gestureDetector.OnDragStart -= SlowStop;
+				gameplay.Gestures.OnPress -= SlowStop;
 			}
 		}
 
 		public void ShowLevelSetName(string name)
 		{
 			isShowingLevelSetName = true;
-			levelSetTextField.text = name;
+			levelSetTextField.text = GameLanguage.SectionName(name);
         }
 
         public void StartAnimation(string header, int level)
@@ -57,22 +57,21 @@ namespace BasketBounce.UI
 			headerTextField.DOKill();
 			levelSetTextField.DOKill();
 			levelSetTextField.alpha = levelTextField.alpha = headerTextField.alpha = 0;
-			levelTextField.text = "Level " + level.ToString();
+			levelTextField.text = (GameLanguage.IsRussian ? "Уровень " : "Level ") + level;
 			headerTextField.text = header;
 
-			// Appear
-			// textRect.DOLocalMoveX(0, duration).SetUpdate(true); Previous animation (text was moving from right)
-			int mpl = 0;
+			// Let the hoop move clear of the title before fading in the text.
+			float appearDelay = gameplay.Dolly.IsShowingFinish ? 1f : 0f;
+			target.DOFade(targetAlpha, duration).SetDelay(appearDelay).SetUpdate(true);
 			if (isShowingLevelSetName)
 			{
-                levelSetTextField.DOFade(1, textAnimDuration).SetUpdate(true);
-				mpl = 1;
+                levelSetTextField.DOFade(1, textAnimDuration).SetDelay(appearDelay).SetUpdate(true);
+				appearDelay += delayBetweenAppear;
                 isShowingLevelSetName = false;
                 levelSetTextField.DOFade(0, duration).SetDelay(delay - delayBetweenAppear + textAnimDuration).SetUpdate(true);
             }
-			levelTextField.DOFade(1, textAnimDuration).SetDelay(mpl * delayBetweenAppear).SetUpdate(true);
-			headerTextField.DOFade(1, textAnimDuration).SetDelay(delayBetweenAppear + mpl * delayBetweenAppear).SetUpdate(true);
-			target.DOFade(targetAlpha, duration).SetUpdate(true);
+			levelTextField.DOFade(1, textAnimDuration).SetDelay(appearDelay).SetUpdate(true);
+			headerTextField.DOFade(1, textAnimDuration).SetDelay(appearDelay + delayBetweenAppear).SetUpdate(true);
 
 			// Dissapear
 			// textRect.DOLocalMoveX(initialTextXPos, duration).SetDelay(duration + delay).SetUpdate(true); Previous animation dissapear
@@ -86,13 +85,14 @@ namespace BasketBounce.UI
 				.OnComplete(() => gameObject.SetActive(false));
 		}
 
-		public void SlowStop(Vector2 _)
+		void SlowStop()
 		{
 			if (isActiveAndEnabled)
 			{
 				target.DOKill(false);
 				levelTextField.DOKill(false);
 				headerTextField.DOKill(false);
+				levelSetTextField.DOKill(false);
 
 				// Old animation
 				// textRect.DOKill(false);
@@ -100,6 +100,7 @@ namespace BasketBounce.UI
 
 				levelTextField.DOFade(0, duration).SetUpdate(true);
 				headerTextField.DOFade(0, duration).SetUpdate(true);
+				levelSetTextField.DOFade(0, duration).SetUpdate(true);
 
 				target.DOFade(initialAlpha, duration)
 					.SetUpdate(true)

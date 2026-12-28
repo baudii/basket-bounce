@@ -1,3 +1,4 @@
+using BasketBounce.Systems;
 using KK.Common;
 using TMPro;
 using UnityEngine;
@@ -9,14 +10,16 @@ namespace BasketBounce.UI
 		[SerializeField] TextMeshProUGUI tmp;
 		[SerializeField] string[] headers = new string[]
         {
-            "Library", "Maze", "Kitchen"
+            "Library", "Maze", "Cabinet", "Archive", "More ... ?"
         };
 
-		public void SetHeader(int index)
+		void Awake() => SetHeader(0);
+
+        public void SetHeader(int index)
         {
             if (index >= 0 && index < headers.Length)
             {
-                tmp.text = headers[index];
+                tmp.text = GameLanguage.SectionName(headers[index]);
             }
             else
             {

@@ -3463,6 +3463,7 @@ GameObject:
   - component: {fileID: 1194464068}
   - component: {fileID: 1194464070}
   - component: {fileID: 1194464069}
+  - component: {fileID: 5812600209000325000}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -3470,6 +3471,22 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &5812600209000325000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1194464067}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1be460028123448ea2f7b95ef37594ab, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  label: {fileID: 1194464069}
+  russianText: "\u0423\u043b\u0438\u0446\u0430"
+  russianFont: {fileID: 11400000, guid: 3cbbcbbf4a3e255499c76803d2004578, type: 2}
+  singleLineMaxSize: 0
 --- !u!224 &1194464068
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3664,6 +3681,7 @@ GameObject:
   - component: {fileID: 1218917011}
   - component: {fileID: 1218917013}
   - component: {fileID: 1218917012}
+  - component: {fileID: 5812600209000325001}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -3671,6 +3689,22 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &5812600209000325001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1218917010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1be460028123448ea2f7b95ef37594ab, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  label: {fileID: 1218917012}
+  russianText: ""
+  russianFont: {fileID: 11400000, guid: 3cbbcbbf4a3e255499c76803d2004578, type: 2}
+  singleLineMaxSize: 23
 --- !u!224 &1218917011
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3944,6 +3978,7 @@ GameObject:
   - component: {fileID: 1284486105}
   - component: {fileID: 1284486107}
   - component: {fileID: 1284486106}
+  - component: {fileID: 5812600209000325002}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -3951,6 +3986,22 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &5812600209000325002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1284486104}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1be460028123448ea2f7b95ef37594ab, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  label: {fileID: 1284486106}
+  russianText: "\u0421\u043a\u043e\u0440\u043e \u043d\u043e\u0432\u044b\u0435 \u0443\u0440\u043e\u0432\u043d\u0438!"
+  russianFont: {fileID: 11400000, guid: 3cbbcbbf4a3e255499c76803d2004578, type: 2}
+  singleLineMaxSize: 0
 --- !u!224 &1284486105
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5830,6 +5881,7 @@ GameObject:
   - component: {fileID: 1878286492}
   - component: {fileID: 1878286494}
   - component: {fileID: 1878286493}
+  - component: {fileID: 5812600209000325003}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -5837,6 +5889,22 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &5812600209000325003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1878286491}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1be460028123448ea2f7b95ef37594ab, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  label: {fileID: 1878286493}
+  russianText: "\u0414\u043e\u043c"
+  russianFont: {fileID: 11400000, guid: 3cbbcbbf4a3e255499c76803d2004578, type: 2}
+  singleLineMaxSize: 0
 --- !u!224 &1878286492
 RectTransform:
   m_ObjectHideFlags: 0
@@ -7536,8 +7604,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9ecc6a0828cf5c49bc03feb8628d45b, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  levelHeader: Oh no, it's a trap!
-  russianLevelHeader: "\u041E \u043D\u0435\u0442, \u044D\u0442\u043E \u043B\u043E\u0432\u0443\u0448\u043A\u0430!"
+  levelHeader: Under the Cabinet
+  russianLevelHeader: "\u041f\u043e\u0434 \u0448\u043a\u0430\u0444\u043e\u043c"
   bounces3star: 5
   bounces2star: 8
   useThreshHold: 0
@@ -8160,6 +8228,7 @@ GameObject:
   - component: {fileID: 4529204380833523100}
   - component: {fileID: 1122999314347725607}
   - component: {fileID: 3827705714374365568}
+  - component: {fileID: 5812600209000325004}
   m_Layer: 0
   m_Name: GameObject
   m_TagString: Untagged
@@ -8167,6 +8236,22 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &5812600209000325004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 290812931328832476}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1be460028123448ea2f7b95ef37594ab, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  label: {fileID: 1122999314347725607}
+  russianText: "<color=#7E7E7E>\u0421\u0415\u0420\u042b\u0415 \u041f\u041b\u0410\u0422\u0424\u041e\u0420\u041c\u042b</color> \u041f\u041e\u0414\u0411\u0420\u0410\u0421\u042b\u0412\u0410\u042e\u0422 \u041c\u042f\u0427 \u0412\u042b\u0421\u041e\u041a\u041e \u0412\u0412\u0415\u0420\u0425!"
+  russianFont: {fileID: 0}
+  singleLineMaxSize: 0
 --- !u!114 &295932644094747633
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12071,8 +12156,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9ecc6a0828cf5c49bc03feb8628d45b, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  levelHeader: Oh no, it's a trap!
-  russianLevelHeader: "\u041E \u043D\u0435\u0442, \u044D\u0442\u043E \u043B\u043E\u0432\u0443\u0448\u043A\u0430!"
+  levelHeader: The Detour
+  russianLevelHeader: "\u0412 \u043e\u0431\u0445\u043e\u0434"
   bounces3star: 2
   bounces2star: 3
   useThreshHold: 1
@@ -13934,7 +14019,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   levelHeader: ZigZag 2
-  russianLevelHeader: "\u0417\u0438\u0433\u0417\u0430\u0433 2"
+  russianLevelHeader: "\u0417\u0438\u0433\u0437\u0430\u0433 2"
   bounces3star: 4
   bounces2star: 6
   useThreshHold: 0
@@ -14481,7 +14566,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   levelHeader: ZigZag
-  russianLevelHeader: "\u0417\u0438\u0433\u0417\u0430\u0433"
+  russianLevelHeader: "\u0417\u0438\u0433\u0437\u0430\u0433"
   bounces3star: 2
   bounces2star: 3
   useThreshHold: 0
@@ -15414,6 +15499,10 @@ PrefabInstance:
       propertyPath: m_text
       value: <b><color=#59aD00>green blink</color></b> means that platform breaks after <size=2.5>3</size> hits!
       objectReference: {fileID: 0}
+    - target: {fileID: 5812600209000325000, guid: e315c026e91c26f42aa6c9cda09a7553, type: 3}
+      propertyPath: russianText
+      value: "<b><color=#59aD00>\u0417\u0435\u043b\u0451\u043d\u0430\u044f \u0432\u0441\u043f\u044b\u0448\u043a\u0430?</color></b> \u041f\u043b\u0430\u0442\u0444\u043e\u0440\u043c\u0430 \u0441\u043b\u043e\u043c\u0430\u0435\u0442\u0441\u044f, \u0435\u0441\u043b\u0438 \u0443\u0434\u0430\u0440\u0438\u0442\u044c \u0435\u0451 <size=2.5>3</size> \u0440\u0430\u0437\u0430!"
+      objectReference: {fileID: 0}
     - target: {fileID: 3653307583475780192, guid: e315c026e91c26f42aa6c9cda09a7553, type: 3}
       propertyPath: m_fontSize
       value: 2
@@ -15915,8 +16004,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9ecc6a0828cf5c49bc03feb8628d45b, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  levelHeader: Oh no, it's a trap!
-  russianLevelHeader: "\u041E \u043D\u0435\u0442, \u044D\u0442\u043E \u043B\u043E\u0432\u0443\u0448\u043A\u0430!"
+  levelHeader: Break the Supports
+  russianLevelHeader: "\u0421\u043b\u043e\u043c\u0430\u0439 \u043e\u043f\u043e\u0440\u044b"
   bounces3star: 16
   bounces2star: 23
   useThreshHold: 1
@@ -16465,6 +16554,7 @@ GameObject:
   - component: {fileID: 3327122949693808722}
   - component: {fileID: 8536230788429227491}
   - component: {fileID: 149612612838665374}
+  - component: {fileID: 5812600209000325006}
   m_Layer: 0
   m_Name: GameObject
   m_TagString: Untagged
@@ -16472,6 +16562,22 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &5812600209000325006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1241458936410863013}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1be460028123448ea2f7b95ef37594ab, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  label: {fileID: 8536230788429227491}
+  russianText: "\u0411\u0423\u0414\u042c \u041e\u0421\u0422\u041e\u0420\u041e\u0416\u0415\u041d!\n<color=#168200>\u041a\u0410\u041a\u0422\u0423\u0421\u042b</color> \u041c\u041e\u0413\u0423\u0422\n\u041f\u0420\u041e\u041a\u041e\u041b\u041e\u0422\u042c \u0422\u0412\u041e\u0419 <color=#DE5700>\u041c\u042f\u0427</color>!"
+  russianFont: {fileID: 0}
+  singleLineMaxSize: 0
 --- !u!212 &3619025156705471001
 SpriteRenderer:
   serializedVersion: 3
@@ -18172,8 +18278,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9ecc6a0828cf5c49bc03feb8628d45b, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  levelHeader: Oh no, it's a trap!
-  russianLevelHeader: "\u041E \u043D\u0435\u0442, \u044D\u0442\u043E \u043B\u043E\u0432\u0443\u0448\u043A\u0430!"
+  levelHeader: Off the Wall
+  russianLevelHeader: "\u041e\u0442 \u0441\u0442\u0435\u043d\u044b"
   bounces3star: 3
   bounces2star: 5
   useThreshHold: 0
@@ -18724,7 +18830,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   levelHeader: Breaking glass ceiling
-  russianLevelHeader: "\u041B\u043E\u043C\u0430\u0435\u043C \u0441\u0442\u0435\u043A\u043B\u044F\u043D\u043D\u044B\u0439 \u043F\u043E\u0442\u043E\u043B\u043E\u043A"
+  russianLevelHeader: "\u0421\u0442\u0435\u043a\u043b\u044f\u043d\u043d\u044b\u0439 \u043f\u043e\u0442\u043e\u043b\u043e\u043a"
   bounces3star: 23
   bounces2star: 0
   useThreshHold: 1
@@ -18936,7 +19042,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   levelHeader: Angled spring
-  russianLevelHeader: "\u0423\u0433\u043B\u043E\u0432\u0430\u044F \u043F\u0440\u0443\u0436\u0438\u043D\u0430"
+  russianLevelHeader: "\u041f\u0440\u0443\u0436\u0438\u043d\u0430 \u043f\u043e\u0434 \u0443\u0433\u043b\u043e\u043c"
   bounces3star: 2
   bounces2star: 4
   useThreshHold: 0
@@ -21036,8 +21142,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9ecc6a0828cf5c49bc03feb8628d45b, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  levelHeader: Is this neccessary?
-  russianLevelHeader: "\u042D\u0442\u043E \u043E\u0431\u0437\u0430\u0442\u0435\u043B\u044C\u043D\u043E?"
+  levelHeader: Is this necessary?
+  russianLevelHeader: "\u042d\u0442\u043e \u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e?"
   bounces3star: 2
   bounces2star: 3
   useThreshHold: 0
@@ -23471,8 +23577,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9ecc6a0828cf5c49bc03feb8628d45b, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  levelHeader: Oh no, it's a trap!
-  russianLevelHeader: "\u041E \u043D\u0435\u0442, \u044D\u0442\u043E \u043B\u043E\u0432\u0443\u0448\u043A\u0430!"
+  levelHeader: Double Gate
+  russianLevelHeader: "\u0414\u0432\u043e\u0439\u043d\u043e\u0439 \u0437\u0430\u0442\u0432\u043e\u0440"
   bounces3star: 3
   bounces2star: 5
   useThreshHold: 0
@@ -23588,7 +23694,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   levelHeader: Bouncing Through Thorns
-  russianLevelHeader: "\u041E\u0442\u0441\u043A\u043E\u043A\u0438 \u0441\u043A\u0432\u043E\u0437\u044C \u0448\u0438\u043F\u044B"
+  russianLevelHeader: "\u0421\u043a\u0432\u043e\u0437\u044c \u0448\u0438\u043f\u044b"
   bounces3star: 3
   bounces2star: 0
   useThreshHold: 0
@@ -26635,8 +26741,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9ecc6a0828cf5c49bc03feb8628d45b, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  levelHeader: Oh no, it's a trap!
-  russianLevelHeader: "\u041E \u043D\u0435\u0442, \u044D\u0442\u043E \u043B\u043E\u0432\u0443\u0448\u043A\u0430!"
+  levelHeader: Triple Spring
+  russianLevelHeader: "\u0422\u0440\u0438 \u043f\u0440\u0443\u0436\u0438\u043d\u044b"
   bounces3star: 4
   bounces2star: 5
   useThreshHold: 1
@@ -27511,8 +27617,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9ecc6a0828cf5c49bc03feb8628d45b, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  levelHeader: Oh no, it's a trap!
-  russianLevelHeader: "\u041E \u043D\u0435\u0442, \u044D\u0442\u043E \u043B\u043E\u0432\u0443\u0448\u043A\u0430!"
+  levelHeader: Twin Locks
+  russianLevelHeader: "\u0414\u0432\u0430 \u0437\u0430\u043c\u043a\u0430"
   bounces3star: 16
   bounces2star: 23
   useThreshHold: 1
@@ -27657,7 +27763,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   levelHeader: Bounce dunk
-  russianLevelHeader:
+  russianLevelHeader: "\u0412 \u043a\u043e\u043b\u044c\u0446\u043e \u0441 \u043e\u0442\u0441\u043a\u043e\u043a\u043e\u043c"
   bounces3star: 1
   bounces2star: 3
   useThreshHold: 0
@@ -30102,7 +30208,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   levelHeader: In between
-  russianLevelHeader: "\u041C\u0435\u0436\u0434\u0443"
+  russianLevelHeader: "\u041c\u0435\u0436\u0434\u0443 \u043f\u0440\u0435\u0433\u0440\u0430\u0434"
   bounces3star: 5
   bounces2star: 12
   useThreshHold: 0
@@ -32224,8 +32330,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9ecc6a0828cf5c49bc03feb8628d45b, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  levelHeader: Oh no, it's a trap!
-  russianLevelHeader: "\u041E \u043D\u0435\u0442, \u044D\u0442\u043E \u043B\u043E\u0432\u0443\u0448\u043A\u0430!"
+  levelHeader: High Jump
+  russianLevelHeader: "\u041f\u0440\u044b\u0436\u043e\u043a \u0432 \u0432\u044b\u0441\u043e\u0442\u0443"
   bounces3star: 6
   bounces2star: 21
   useThreshHold: 1
@@ -34730,7 +34836,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   levelHeader: Height Trials
-  russianLevelHeader: "\u0418\u0441\u043F\u044B\u0442\u0430\u043D\u0438\u0435 \u0432\u044B\u0441\u043E\u0442\u044B"
+  russianLevelHeader: "\u041d\u0430 \u0432\u044b\u0441\u043e\u0442\u0435"
   bounces3star: 5
   bounces2star: 7
   useThreshHold: 0
@@ -35385,7 +35491,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   levelHeader: Library
-  russianLevelHeader:
+  russianLevelHeader: "\u0411\u0438\u0431\u043b\u0438\u043e\u0442\u0435\u043a\u0430"
   bounces3star: 1
   bounces2star: 4
   useThreshHold: 0
@@ -35481,6 +35587,10 @@ PrefabInstance:
     - target: {fileID: 3653307583475780192, guid: e315c026e91c26f42aa6c9cda09a7553, type: 3}
       propertyPath: m_text
       value: <b><color=#59aD00>green blink</color></b> means that platform breaks after <size=2.5>3</size> hits!
+      objectReference: {fileID: 0}
+    - target: {fileID: 5812600209000325000, guid: e315c026e91c26f42aa6c9cda09a7553, type: 3}
+      propertyPath: russianText
+      value: "<b><color=#59aD00>\u0417\u0435\u043b\u0451\u043d\u0430\u044f \u0432\u0441\u043f\u044b\u0448\u043a\u0430?</color></b> \u041f\u043b\u0430\u0442\u0444\u043e\u0440\u043c\u0430 \u0441\u043b\u043e\u043c\u0430\u0435\u0442\u0441\u044f, \u0435\u0441\u043b\u0438 \u0443\u0434\u0430\u0440\u0438\u0442\u044c \u0435\u0451 <size=2.5>3</size> \u0440\u0430\u0437\u0430!"
       objectReference: {fileID: 0}
     - target: {fileID: 3653307583475780192, guid: e315c026e91c26f42aa6c9cda09a7553, type: 3}
       propertyPath: m_fontSize
@@ -35799,8 +35909,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9ecc6a0828cf5c49bc03feb8628d45b, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  levelHeader: Oh no, it's a trap!
-  russianLevelHeader: "\u041E \u043D\u0435\u0442, \u044D\u0442\u043E \u043B\u043E\u0432\u0443\u0448\u043A\u0430!"
+  levelHeader: Fragile Corners
+  russianLevelHeader: "\u0425\u0440\u0443\u043f\u043a\u0438\u0435 \u0443\u0433\u043b\u044b"
   bounces3star: 16
   bounces2star: 23
   useThreshHold: 1
@@ -36863,7 +36973,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   levelHeader: Springing Surfaces
-  russianLevelHeader: "\u041F\u0440\u0443\u0436\u0438\u043D\u0438\u0441\u0442\u044B\u0435 \u043F\u043E\u0432\u0435\u0440\u0445\u043D\u043E\u0441\u0442\u0438"
+  russianLevelHeader: "\u041f\u0440\u0443\u0436\u0438\u043d\u044f\u0449\u0438\u0435 \u043f\u043b\u0430\u0442\u0444\u043e\u0440\u043c\u044b"
   bounces3star: 3
   bounces2star: 4
   useThreshHold: 0
@@ -37395,8 +37505,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9ecc6a0828cf5c49bc03feb8628d45b, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  levelHeader: Oh no, it's a trap!
-  russianLevelHeader: "\u041E \u043D\u0435\u0442, \u044D\u0442\u043E \u043B\u043E\u0432\u0443\u0448\u043A\u0430!"
+  levelHeader: Domino Effect
+  russianLevelHeader: "\u042d\u0444\u0444\u0435\u043a\u0442 \u0434\u043e\u043c\u0438\u043d\u043e"
   bounces3star: 6
   bounces2star: 21
   useThreshHold: 1
@@ -39605,6 +39715,10 @@ PrefabInstance:
       propertyPath: m_text
       value: <b><color=#59aD00>green blink</color></b> means that platform breaks after <size=2.5>3</size> hits!
       objectReference: {fileID: 0}
+    - target: {fileID: 5812600209000325000, guid: e315c026e91c26f42aa6c9cda09a7553, type: 3}
+      propertyPath: russianText
+      value: "<b><color=#59aD00>\u0417\u0435\u043b\u0451\u043d\u0430\u044f \u0432\u0441\u043f\u044b\u0448\u043a\u0430?</color></b> \u041f\u043b\u0430\u0442\u0444\u043e\u0440\u043c\u0430 \u0441\u043b\u043e\u043c\u0430\u0435\u0442\u0441\u044f, \u0435\u0441\u043b\u0438 \u0443\u0434\u0430\u0440\u0438\u0442\u044c \u0435\u0451 <size=2.5>3</size> \u0440\u0430\u0437\u0430!"
+      objectReference: {fileID: 0}
     - target: {fileID: 3653307583475780192, guid: e315c026e91c26f42aa6c9cda09a7553, type: 3}
       propertyPath: m_fontSize
       value: 2
@@ -41256,8 +41370,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9ecc6a0828cf5c49bc03feb8628d45b, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  levelHeader: Oh no, it's a trap!
-  russianLevelHeader: "\u041E \u043D\u0435\u0442, \u044D\u0442\u043E \u043B\u043E\u0432\u0443\u0448\u043A\u0430!"
+  levelHeader: Elevator Shaft
+  russianLevelHeader: "\u0428\u0430\u0445\u0442\u0430 \u043b\u0438\u0444\u0442\u0430"
   bounces3star: 6
   bounces2star: 21
   useThreshHold: 1
@@ -42694,7 +42808,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   levelHeader: Spiky problem
-  russianLevelHeader: "\u041E\u0441\u0442\u0440\u044B\u0435 \u043F\u0440\u043E\u0431\u043B\u0435\u043C\u044B"
+  russianLevelHeader: "\u041a\u043e\u043b\u044e\u0447\u0430\u044f \u0437\u0430\u0434\u0430\u0447\u043a\u0430"
   bounces3star: 3
   bounces2star: 0
   useThreshHold: 0
@@ -44050,8 +44164,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9ecc6a0828cf5c49bc03feb8628d45b, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  levelHeader: Oh no, it's a trap!
-  russianLevelHeader: "\u041E \u043D\u0435\u0442, \u044D\u0442\u043E \u043B\u043E\u0432\u0443\u0448\u043A\u0430!"
+  levelHeader: Fragile Staircase
+  russianLevelHeader: "\u0425\u0440\u0443\u043f\u043a\u0430\u044f \u043b\u0435\u0441\u0442\u043d\u0438\u0446\u0430"
   bounces3star: 6
   bounces2star: 21
   useThreshHold: 1
@@ -47598,6 +47712,10 @@ PrefabInstance:
       propertyPath: m_text
       value: <b><color=#59aD00>green blink</color></b> means that platform breaks after <size=2.5>3</size> hits!
       objectReference: {fileID: 0}
+    - target: {fileID: 5812600209000325000, guid: e315c026e91c26f42aa6c9cda09a7553, type: 3}
+      propertyPath: russianText
+      value: "<b><color=#59aD00>\u0417\u0435\u043b\u0451\u043d\u0430\u044f \u0432\u0441\u043f\u044b\u0448\u043a\u0430?</color></b> \u041f\u043b\u0430\u0442\u0444\u043e\u0440\u043c\u0430 \u0441\u043b\u043e\u043c\u0430\u0435\u0442\u0441\u044f, \u0435\u0441\u043b\u0438 \u0443\u0434\u0430\u0440\u0438\u0442\u044c \u0435\u0451 <size=2.5>3</size> \u0440\u0430\u0437\u0430!"
+      objectReference: {fileID: 0}
     - target: {fileID: 3653307583475780192, guid: e315c026e91c26f42aa6c9cda09a7553, type: 3}
       propertyPath: m_fontSize
       value: 2
@@ -47936,7 +48054,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   levelHeader: Hm... A button?
-  russianLevelHeader: "\u0425\u043C.... \u041A\u043D\u043E\u043F\u043A\u0430?"
+  russianLevelHeader: "\u0425\u043c... \u041a\u043d\u043e\u043f\u043a\u0430?"
   bounces3star: 2
   bounces2star: 3
   useThreshHold: 0
@@ -48172,7 +48290,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   levelHeader: Cactus Climb
-  russianLevelHeader: "\u0412\u043E\u0441\u0445\u043E\u0436\u0434\u0435\u043D\u0438\u0435 \u043D\u0430 \u043A\u0430\u043A\u0442\u0443\u0441"
+  russianLevelHeader: "\u041c\u0438\u043c\u043e \u043a\u0430\u043a\u0442\u0443\u0441\u0430"
   bounces3star: 5
   bounces2star: 7
   useThreshHold: 0
@@ -48492,6 +48610,10 @@ PrefabInstance:
     - target: {fileID: 3653307583475780192, guid: e315c026e91c26f42aa6c9cda09a7553, type: 3}
       propertyPath: m_text
       value: <b><color=#59aD00>green blink</color></b> means that platform breaks after <size=2.5>3</size> hits!
+      objectReference: {fileID: 0}
+    - target: {fileID: 5812600209000325000, guid: e315c026e91c26f42aa6c9cda09a7553, type: 3}
+      propertyPath: russianText
+      value: "<b><color=#59aD00>\u0417\u0435\u043b\u0451\u043d\u0430\u044f \u0432\u0441\u043f\u044b\u0448\u043a\u0430?</color></b> \u041f\u043b\u0430\u0442\u0444\u043e\u0440\u043c\u0430 \u0441\u043b\u043e\u043c\u0430\u0435\u0442\u0441\u044f, \u0435\u0441\u043b\u0438 \u0443\u0434\u0430\u0440\u0438\u0442\u044c \u0435\u0451 <size=2.5>3</size> \u0440\u0430\u0437\u0430!"
       objectReference: {fileID: 0}
     - target: {fileID: 3653307583475780192, guid: e315c026e91c26f42aa6c9cda09a7553, type: 3}
       propertyPath: m_fontSize
@@ -49757,7 +49879,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   levelHeader: Diagonal challenge
-  russianLevelHeader: "\u0414\u0438\u0430\u0433\u043E\u043D\u0430\u043B\u044C\u043D\u044B\u0439 \u0432\u044B\u0437\u043E\u0432"
+  russianLevelHeader: "\u041f\u043e \u0434\u0438\u0430\u0433\u043e\u043d\u0430\u043b\u0438"
   bounces3star: 1
   bounces2star: 3
   useThreshHold: 0
@@ -52036,6 +52158,10 @@ PrefabInstance:
     - target: {fileID: 3653307583475780192, guid: e315c026e91c26f42aa6c9cda09a7553, type: 3}
       propertyPath: m_text
       value: <b><color=#59aD00>green blink</color></b> means that platform breaks after <size=2.5>3</size> hits!
+      objectReference: {fileID: 0}
+    - target: {fileID: 5812600209000325000, guid: e315c026e91c26f42aa6c9cda09a7553, type: 3}
+      propertyPath: russianText
+      value: "<b><color=#59aD00>\u0417\u0435\u043b\u0451\u043d\u0430\u044f \u0432\u0441\u043f\u044b\u0448\u043a\u0430?</color></b> \u041f\u043b\u0430\u0442\u0444\u043e\u0440\u043c\u0430 \u0441\u043b\u043e\u043c\u0430\u0435\u0442\u0441\u044f, \u0435\u0441\u043b\u0438 \u0443\u0434\u0430\u0440\u0438\u0442\u044c \u0435\u0451 <size=2.5>3</size> \u0440\u0430\u0437\u0430!"
       objectReference: {fileID: 0}
     - target: {fileID: 3653307583475780192, guid: e315c026e91c26f42aa6c9cda09a7553, type: 3}
       propertyPath: m_fontSize
@@ -54617,8 +54743,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9ecc6a0828cf5c49bc03feb8628d45b, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  levelHeader: Oh no, it's a trap!
-  russianLevelHeader: "\u041E \u043D\u0435\u0442, \u044D\u0442\u043E \u043B\u043E\u0432\u0443\u0448\u043A\u0430!"
+  levelHeader: Two Hits
+  russianLevelHeader: "\u0414\u0432\u043e\u0439\u043d\u043e\u0439 \u0443\u0434\u0430\u0440"
   bounces3star: 16
   bounces2star: 23
   useThreshHold: 1
@@ -57041,8 +57167,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9ecc6a0828cf5c49bc03feb8628d45b, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  levelHeader: Oh no, it's a trap!
-  russianLevelHeader: "\u041E \u043D\u0435\u0442, \u044D\u0442\u043E \u043B\u043E\u0432\u0443\u0448\u043A\u0430!"
+  levelHeader: Shelf by Shelf
+  russianLevelHeader: "\u041f\u043e\u043b\u043a\u0430 \u0437\u0430 \u043f\u043e\u043b\u043a\u043e\u0439"
   bounces3star: 7
   bounces2star: 10
   useThreshHold: 0
@@ -59919,7 +60045,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   levelHeader: Spiky walls
-  russianLevelHeader: "\u041E\u0441\u0442\u0440\u044B\u0435 \u0441\u0442\u0435\u043D\u044B"
+  russianLevelHeader: "\u041a\u043e\u043b\u044e\u0447\u0438\u0435 \u0441\u0442\u0435\u043d\u044b"
   bounces3star: 3
   bounces2star: 0
   useThreshHold: 0
@@ -60993,6 +61119,7 @@ GameObject:
   - component: {fileID: 4918318849331844908}
   - component: {fileID: 7515298007234777098}
   - component: {fileID: 6016536655224391117}
+  - component: {fileID: 5812600209000325005}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -61000,6 +61127,22 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &5812600209000325005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6260246947341165977}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1be460028123448ea2f7b95ef37594ab, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  label: {fileID: 6016536655224391117}
+  russianText: "\u0418\u0433\u0440\u0430\u0442\u044c"
+  russianFont: {fileID: 11400000, guid: 3cbbcbbf4a3e255499c76803d2004578, type: 2}
+  singleLineMaxSize: 0
 --- !u!114 &6277510649929823030
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -61012,8 +61155,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9ecc6a0828cf5c49bc03feb8628d45b, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  levelHeader: Oh no, it's a trap!
-  russianLevelHeader: "\u041E \u043D\u0435\u0442, \u044D\u0442\u043E \u043B\u043E\u0432\u0443\u0448\u043A\u0430!"
+  levelHeader: Hanging by a Thread
+  russianLevelHeader: "\u041d\u0430 \u0432\u043e\u043b\u043e\u0441\u043a\u0435"
   bounces3star: 9
   bounces2star: 20
   useThreshHold: 1
@@ -61137,7 +61280,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   levelHeader: Ascending to the top
-  russianLevelHeader: "\u0412\u043E\u0441\u0445\u043E\u0436\u0434\u0435\u043D\u0438\u0435 \u0432\u0432\u044B\u0441\u044C"
+  russianLevelHeader: "\u041d\u0430 \u0432\u0435\u0440\u0448\u0438\u043d\u0443"
   bounces3star: 4
   bounces2star: 7
   useThreshHold: 0
@@ -65336,8 +65479,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9ecc6a0828cf5c49bc03feb8628d45b, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  levelHeader: Oh no, it's a trap!
-  russianLevelHeader: "\u041E \u043D\u0435\u0442, \u044D\u0442\u043E \u043B\u043E\u0432\u0443\u0448\u043A\u0430!"
+  levelHeader: Eye of the Needle
+  russianLevelHeader: "\u0418\u0433\u043e\u043b\u044c\u043d\u043e\u0435 \u0443\u0448\u043a\u043e"
   bounces3star: 3
   bounces2star: 5
   useThreshHold: 0
@@ -66681,8 +66824,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9ecc6a0828cf5c49bc03feb8628d45b, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  levelHeader: Oh no, it's a trap!
-  russianLevelHeader: "\u041E \u043D\u0435\u0442, \u044D\u0442\u043E \u043B\u043E\u0432\u0443\u0448\u043A\u0430!"
+  levelHeader: Top Drawer
+  russianLevelHeader: "\u0412\u0435\u0440\u0445\u043d\u0438\u0439 \u044f\u0449\u0438\u043a"
   bounces3star: 16
   bounces2star: 23
   useThreshHold: 1
@@ -67075,8 +67218,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9ecc6a0828cf5c49bc03feb8628d45b, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  levelHeader: Oh no, it's a trap!
-  russianLevelHeader: "\u041E \u043D\u0435\u0442, \u044D\u0442\u043E \u043B\u043E\u0432\u0443\u0448\u043A\u0430!"
+  levelHeader: Corner Pocket
+  russianLevelHeader: "\u0423\u0433\u043b\u043e\u0432\u043e\u0439 \u043a\u0430\u0440\u043c\u0430\u043d"
   bounces3star: 3
   bounces2star: 12
   useThreshHold: 1
@@ -69503,6 +69646,10 @@ PrefabInstance:
 
 '
       objectReference: {fileID: 0}
+    - target: {fileID: 5812600209000325000, guid: e315c026e91c26f42aa6c9cda09a7553, type: 3}
+      propertyPath: russianText
+      value: "<b><color=#FF7400>\u0423\u0434\u0430\u0440\u044c</color></b> <size=3>2</size> \u0440\u0430\u0437\u0430, \u0447\u0442\u043e\u0431\u044b \u0441\u043b\u043e\u043c\u0430\u0442\u044c"
+      objectReference: {fileID: 0}
     - target: {fileID: 3653307583475780192, guid: e315c026e91c26f42aa6c9cda09a7553, type: 3}
       propertyPath: m_fontSize
       value: 2
@@ -71262,7 +71409,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   levelHeader: Reflection land
-  russianLevelHeader: "\u0417\u0435\u043C\u043B\u044F \u043E\u0442\u0440\u0430\u0436\u0435\u043D\u0438\u0439"
+  russianLevelHeader: "\u041c\u0438\u0440 \u043e\u0442\u0440\u0430\u0436\u0435\u043d\u0438\u0439"
   bounces3star: 5
   bounces2star: 10
   useThreshHold: 0
@@ -71401,8 +71548,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9ecc6a0828cf5c49bc03feb8628d45b, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  levelHeader: Oh no, it's a trap!
-  russianLevelHeader: "\u041E \u043D\u0435\u0442, \u044D\u0442\u043E \u043B\u043E\u0432\u0443\u0448\u043A\u0430!"
+  levelHeader: Unstable Corner
+  russianLevelHeader: "\u0428\u0430\u0442\u043a\u0438\u0439 \u0443\u0433\u043e\u043b"
   bounces3star: 6
   bounces2star: 21
   useThreshHold: 1
@@ -73815,7 +73962,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   levelHeader: The first bounce
-  russianLevelHeader:
+  russianLevelHeader: "\u041f\u0435\u0440\u0432\u044b\u0439 \u043e\u0442\u0441\u043a\u043e\u043a"
   bounces3star: 1
   bounces2star: 3
   useThreshHold: 0
@@ -74819,7 +74966,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   levelHeader: Take it slow...
-  russianLevelHeader: "\u0417\u0430\u043C\u0435\u0434\u043B\u044F\u0435\u043C\u0441\u044F..."
+  russianLevelHeader: "\u041d\u0435 \u0441\u043f\u0435\u0448\u0438..."
   bounces3star: 15
   bounces2star: 18
   useThreshHold: 1
@@ -76601,8 +76748,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9ecc6a0828cf5c49bc03feb8628d45b, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  levelHeader: Oh no, it's a trap!
-  russianLevelHeader: "\u041E \u043D\u0435\u0442, \u044D\u0442\u043E \u043B\u043E\u0432\u0443\u0448\u043A\u0430!"
+  levelHeader: The Final Turn
+  russianLevelHeader: "\u041f\u043e\u0441\u043b\u0435\u0434\u043d\u0438\u0439 \u0432\u0438\u0440\u0430\u0436"
   bounces3star: 6
   bounces2star: 21
   useThreshHold: 1
@@ -77005,8 +77152,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9ecc6a0828cf5c49bc03feb8628d45b, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  levelHeader: Oh no, it's a trap!
-  russianLevelHeader: "\u041E \u043D\u0435\u0442, \u044D\u0442\u043E \u043B\u043E\u0432\u0443\u0448\u043A\u0430!"
+  levelHeader: Falling Cabinet
+  russianLevelHeader: "\u041f\u0430\u0434\u0430\u044e\u0449\u0438\u0439 \u0448\u043a\u0430\u0444"
   bounces3star: 6
   bounces2star: 21
   useThreshHold: 1
@@ -80147,7 +80294,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   levelHeader: Trickier than it looks
-  russianLevelHeader: "\u0425\u0438\u0442\u0440\u0435\u0435, \u0447\u0435\u043C \u043A\u0430\u0436\u0435\u0442\u0441\u044F"
+  russianLevelHeader: "\u0421\u043b\u043e\u0436\u043d\u0435\u0435, \u0447\u0435\u043c \u043a\u0430\u0436\u0435\u0442\u0441\u044f"
   bounces3star: 1
   bounces2star: 5
   useThreshHold: 0
@@ -80397,7 +80544,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   levelHeader: Maze Bound
-  russianLevelHeader: "\u0421\u0432\u044F\u0437\u0430\u043D\u043D\u044B\u0439 \u043B\u0430\u0431\u0438\u0440\u0438\u043D\u0442\u043E\u043C"
+  russianLevelHeader: "\u0412 \u043b\u0430\u0431\u0438\u0440\u0438\u043d\u0442\u0435"
   bounces3star: 3
   bounces2star: 6
   useThreshHold: 1
@@ -83740,6 +83887,10 @@ PrefabInstance:
       propertyPath: m_text
       value: <b><color=#59aD00>green blink</color></b> means that platform breaks after <size=2.5>3</size> hits!
       objectReference: {fileID: 0}
+    - target: {fileID: 5812600209000325000, guid: e315c026e91c26f42aa6c9cda09a7553, type: 3}
+      propertyPath: russianText
+      value: "<b><color=#59aD00>\u0417\u0435\u043b\u0451\u043d\u0430\u044f \u0432\u0441\u043f\u044b\u0448\u043a\u0430?</color></b> \u041f\u043b\u0430\u0442\u0444\u043e\u0440\u043c\u0430 \u0441\u043b\u043e\u043c\u0430\u0435\u0442\u0441\u044f, \u0435\u0441\u043b\u0438 \u0443\u0434\u0430\u0440\u0438\u0442\u044c \u0435\u0451 <size=2.5>3</size> \u0440\u0430\u0437\u0430!"
+      objectReference: {fileID: 0}
     - target: {fileID: 3653307583475780192, guid: e315c026e91c26f42aa6c9cda09a7553, type: 3}
       propertyPath: m_fontSize
       value: 2
@@ -85427,7 +85578,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   levelHeader: New Beginnings
-  russianLevelHeader:
+  russianLevelHeader: "\u041d\u0430\u0447\u0430\u043b\u043e"
   bounces3star: 0
   bounces2star: 0
   useThreshHold: 0
@@ -85759,6 +85910,10 @@ PrefabInstance:
     - target: {fileID: 3653307583475780192, guid: e315c026e91c26f42aa6c9cda09a7553, type: 3}
       propertyPath: m_text
       value: <b><color=#59aD00>green blink</color></b> means that platform breaks after <size=2.5>3</size> hits!
+      objectReference: {fileID: 0}
+    - target: {fileID: 5812600209000325000, guid: e315c026e91c26f42aa6c9cda09a7553, type: 3}
+      propertyPath: russianText
+      value: "<b><color=#59aD00>\u0417\u0435\u043b\u0451\u043d\u0430\u044f \u0432\u0441\u043f\u044b\u0448\u043a\u0430?</color></b> \u041f\u043b\u0430\u0442\u0444\u043e\u0440\u043c\u0430 \u0441\u043b\u043e\u043c\u0430\u0435\u0442\u0441\u044f, \u0435\u0441\u043b\u0438 \u0443\u0434\u0430\u0440\u0438\u0442\u044c \u0435\u0451 <size=2.5>3</size> \u0440\u0430\u0437\u0430!"
       objectReference: {fileID: 0}
     - target: {fileID: 3653307583475780192, guid: e315c026e91c26f42aa6c9cda09a7553, type: 3}
       propertyPath: m_fontSize
@@ -88366,8 +88521,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9ecc6a0828cf5c49bc03feb8628d45b, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  levelHeader: Oh no, it's a trap!
-  russianLevelHeader: "\u041E \u043D\u0435\u0442, \u044D\u0442\u043E \u043B\u043E\u0432\u0443\u0448\u043A\u0430!"
+  levelHeader: Falling Wedge
+  russianLevelHeader: "\u041f\u0430\u0434\u0430\u044e\u0449\u0438\u0439 \u043a\u043b\u0438\u043d"
   bounces3star: 3
   bounces2star: 5
   useThreshHold: 1
@@ -88552,8 +88707,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9ecc6a0828cf5c49bc03feb8628d45b, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  levelHeader: Oh no, it's a trap!
-  russianLevelHeader: "\u041E \u043D\u0435\u0442, \u044D\u0442\u043E \u043B\u043E\u0432\u0443\u0448\u043A\u0430!"
+  levelHeader: Heads Up!
+  russianLevelHeader: "\u0411\u0435\u0440\u0435\u0433\u0438\u0441\u044c \u043e\u0431\u0432\u0430\u043b\u0430!"
   bounces3star: 6
   bounces2star: 21
   useThreshHold: 1

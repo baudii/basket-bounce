@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 using KK.Common;
 using BasketBounce.Models;
+using BasketBounce.Systems;
 
 namespace BasketBounce.UI
 {
@@ -24,24 +25,24 @@ namespace BasketBounce.UI
 
 		public void SetStars(ScoreData scoreData)
 		{
-			// Отображаем результаты прохождения
+			// РћС‚РѕР±СЂР°Р¶Р°РµРј СЂРµР·СѓР»СЊС‚Р°С‚С‹ РїСЂРѕС…РѕР¶РґРµРЅРёСЏ
 			ui_stars.SetStars(scoreData.stars);
 			bouncesText.text = scoreData.bounces.ToString();
 
-			// Стартовое положение анимации
+			// РЎС‚Р°СЂС‚РѕРІРѕРµ РїРѕР»РѕР¶РµРЅРёРµ Р°РЅРёРјР°С†РёРё
 			bouncesText.transform.localScale *= initialScale;
 			bouncesText.transform.localPosition += Vector3.down * bouncesTexOffsetValue;
 			bouncesText.alpha = 0;
 
-			// Делай задержку в 1 фрейм, потому что DOTween не реагирует на изменения выше
+			// Р”РµР»Р°Р№ Р·Р°РґРµСЂР¶РєСѓ РІ 1 С„СЂРµР№Рј, РїРѕС‚РѕРјСѓ С‡С‚Рѕ DOTween РЅРµ СЂРµР°РіРёСЂСѓРµС‚ РЅР° РёР·РјРµРЅРµРЅРёСЏ РІС‹С€Рµ
 			this.Co_DelayedExecute(() =>
 			{
-				// Анимируем возвращение к изначальному состоянию
+				// РђРЅРёРјРёСЂСѓРµРј РІРѕР·РІСЂР°С‰РµРЅРёРµ Рє РёР·РЅР°С‡Р°Р»СЊРЅРѕРјСѓ СЃРѕСЃС‚РѕСЏРЅРёСЋ
 				bouncesText.DOFade(1, textFallDuration).SetEase(ease).SetUpdate(true).OnComplete(() =>
 				{
 					bouncesText.DOColor(colors[scoreData.stars - 1], textGlowDuration).SetUpdate(true).OnComplete(() =>
 					{
-						// Анимируем цвет текста
+						// РђРЅРёРјРёСЂСѓРµРј С†РІРµС‚ С‚РµРєСЃС‚Р°
 						bouncesText.DOColor(Color.white, textGlowDuration).SetUpdate(true).SetLoops(-1, LoopType.Yoyo);
 					});
 				});
@@ -50,7 +51,7 @@ namespace BasketBounce.UI
 			}, 1);
 
 
-			// Туглим требования к следующей звезде (если требований нет, то показываем это)
+			// РўСѓРіР»РёРј С‚СЂРµР±РѕРІР°РЅРёСЏ Рє СЃР»РµРґСѓСЋС‰РµР№ Р·РІРµР·РґРµ (РµСЃР»Рё С‚СЂРµР±РѕРІР°РЅРёР№ РЅРµС‚, С‚Рѕ РїРѕРєР°Р·С‹РІР°РµРј СЌС‚Рѕ)
 			if (scoreData.nextStarBounceRequirement < 0)
 			{
 				GJGO.SetActive(true);
@@ -60,7 +61,7 @@ namespace BasketBounce.UI
 			{
 				GJGO.SetActive(false);
 				nextStarText.gameObject.SetActive(true);
-				nextStarText.text = "NEXT : " + scoreData.nextStarBounceRequirement;
+				nextStarText.text = (GameLanguage.IsRussian ? "Р¦РµР»СЊ: " : "NEXT : ") + scoreData.nextStarBounceRequirement;
 			}
 		}
 

@@ -16,6 +16,7 @@ namespace BasketBounce.Systems
 
 		public static UnityAction<Vector2> OnSwipePerformed;
 
+		public event Action OnPress;
 		public Action<Vector2> OnDragStart;
 		public Action<Vector2> OnDragEnd;
 		public Func<Vector2, bool> OnDragUpdate;
@@ -27,7 +28,7 @@ namespace BasketBounce.Systems
 
 		bool isDragging;
 
-		public void Init(GameManager gameManager, EventSystem eventSystem)
+		public void Init(GameManager gameManager, EventSystem eventSystem, Func<bool> trySkipIntro)
 		{
 			input = new InputMaster();
 
@@ -39,7 +40,7 @@ namespace BasketBounce.Systems
 
 			cam = Camera.main == null ? throw new Exception("Wrong operation order. Camera is null.") : Camera.main;
 
-			InitDrag();
+			InitDrag(trySkipIntro);
 			input.Disable();
 		}
 
@@ -57,9 +58,14 @@ namespace BasketBounce.Systems
 			OnDragEnd = null;
 		}
 
-		private void InitDrag()
+		private void InitDrag(Func<bool> trySkipIntro)
 		{
-			input.Gesture.FingerPressed.performed += ctx => StartCoroutine(DragUpdate());
+			input.Gesture.FingerPressed.performed += ctx =>
+			{
+				OnPress?.Invoke();
+				if (!trySkipIntro())
+					StartCoroutine(DragUpdate());
+			};
 			input.Gesture.FingerPressed.canceled += ctx =>
 			{
 				isDragging = false;

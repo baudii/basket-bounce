@@ -299,6 +299,7 @@ GameObject:
   - component: {fileID: 419422400163781794}
   - component: {fileID: 7247409513480525494}
   - component: {fileID: 5602445305391876299}
+  - component: {fileID: 5812600209000325000}
   m_Layer: 5
   m_Name: Header Text
   m_TagString: Untagged
@@ -306,6 +307,22 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &5812600209000325000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1784280174940220991}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1be460028123448ea2f7b95ef37594ab, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  label: {fileID: 5602445305391876299}
+  russianText: "\u0413\u0440\u043e\u043c\u043a\u043e\u0441\u0442\u044c"
+  russianFont: {fileID: 11400000, guid: 3cbbcbbf4a3e255499c76803d2004578, type: 2}
+  singleLineMaxSize: 26.2
 --- !u!224 &419422400163781794
 RectTransform:
   m_ObjectHideFlags: 0
@@ -597,6 +614,7 @@ GameObject:
   - component: {fileID: 696039797271690348}
   - component: {fileID: 6504387238785990735}
   - component: {fileID: 3328023941421405969}
+  - component: {fileID: 5812600209000325001}
   m_Layer: 5
   m_Name: Name
   m_TagString: Untagged
@@ -604,6 +622,22 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &5812600209000325001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2029148545170115037}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1be460028123448ea2f7b95ef37594ab, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  label: {fileID: 3328023941421405969}
+  russianText: "\u042d\u0444\u0444\u0435\u043a\u0442\u044b"
+  russianFont: {fileID: 11400000, guid: 3cbbcbbf4a3e255499c76803d2004578, type: 2}
+  singleLineMaxSize: 22.21
 --- !u!224 &696039797271690348
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1452,6 +1486,7 @@ GameObject:
   - component: {fileID: 4371556164585620976}
   - component: {fileID: 7047283124975441702}
   - component: {fileID: 1485062315785446184}
+  - component: {fileID: 5812600209000325002}
   m_Layer: 5
   m_Name: Name
   m_TagString: Untagged
@@ -1459,6 +1494,22 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &5812600209000325002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8259684157914382273}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1be460028123448ea2f7b95ef37594ab, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  label: {fileID: 1485062315785446184}
+  russianText: "\u041c\u0443\u0437\u044b\u043a\u0430"
+  russianFont: {fileID: 11400000, guid: 3cbbcbbf4a3e255499c76803d2004578, type: 2}
+  singleLineMaxSize: 22.21
 --- !u!224 &4371556164585620976
 RectTransform:
   m_ObjectHideFlags: 0

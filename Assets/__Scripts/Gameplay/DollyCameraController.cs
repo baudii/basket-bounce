@@ -1,4 +1,5 @@
 
+using DG.Tweening;
 using UnityEngine;
 using KK.Common;
 using BasketBounce.Gameplay.Levels;
@@ -14,8 +15,10 @@ namespace BasketBounce.Gameplay
 		Unity.Cinemachine.CinemachineTrackedDolly ctd;
 		Transform followTarget;
 		LevelManager levelManager;
+		Tween intro;
 
 		public float PathLength { get; private set; }
+		public bool IsShowingFinish => intro != null;
 
 		public void Init(LevelManager levelManager, Transform followTarget)
 		{
@@ -32,7 +35,8 @@ namespace BasketBounce.Gameplay
 
 			ctd = cvc.GetCinemachineComponent<Unity.Cinemachine.CinemachineTrackedDolly>();
 
-			this.levelManager.OnLevelSetupEvent.AddListener(OnLevelSetup);
+			levelManager.OnLevelSetupEvent.AddListener(OnLevelSetup);
+			levelManager.OnLevelIsLoadedEvent.AddListener(ShowFinish);
 
 			EnableFollow();
 		}
@@ -42,7 +46,13 @@ namespace BasketBounce.Gameplay
 			if (levelManager != null)
 			{
 				levelManager.OnLevelSetupEvent.RemoveListener(OnLevelSetup);
+				levelManager.OnLevelIsLoadedEvent.RemoveListener(ShowFinish);
 			}
+		}
+
+		void OnDisable()
+		{
+			intro?.Kill();
 		}
 
 		private void OnApplicationQuit()
@@ -94,8 +104,45 @@ namespace BasketBounce.Gameplay
 
 		void OnLevelSetup(LevelData levelData)
 		{
+			intro?.Kill();
 			ResetDollyPathPos();
 			UpdateDollyWaypoint(levelData.GetFinPos());
+		}
+
+		void ShowFinish(LevelData level)
+		{
+			// The camera may still be showing the previous level until Cinemachine updates.
+			float top = dolly.EvaluatePosition(0).y + cvc.m_Lens.OrthographicSize;
+			if (level.FinishPosition.y <= top)
+				return;
+
+			DisableFollow();
+			SetIntroPosition(1);
+			intro = DOVirtual.Float(1, 0, 1.5f, SetIntroPosition)
+				.SetDelay(0.4f)
+				.SetEase(Ease.InOutSine)
+				.OnKill(() =>
+				{
+					intro = null;
+					SetIntroPosition(0);
+					EnableFollow();
+				});
+		}
+
+		void SetIntroPosition(float position)
+		{
+			SetPathPosition(position);
+			// Use the tween's easing without adding the normal ball-follow damping.
+			cvc.PreviousStateIsValid = false;
+		}
+
+		public bool TrySkipIntro()
+		{
+			if (!IsShowingFinish)
+				return false;
+
+			intro.Kill();
+			return true;
 		}
 	}
 }

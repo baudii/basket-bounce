@@ -72,7 +72,7 @@ namespace BasketBounce.UI
 
 			bounceCounter.Init(ball);
 			levelSelectorScreen.Init(levelManager);
-			levelNameMainUI.Init(gameplay.Gestures);
+			levelNameMainUI.Init(gameplay);
 			overview.Init(levelManager, gameplay.Dolly);
 
 			gameManager.OnInGameEnterEvent.AddListener(OnInGameEnter);

@@ -26,10 +26,12 @@ namespace BasketBounce.Gameplay.Levels
 
 		ResetableManager resetableManager; 
 		Transform finTransform;
+		public Vector3 FinishPosition => finTransform.position;
 		public bool UseThreshold => useThreshHold;
 		public bool CanNotStuck => canNotStuck;
 		public float OverrideStuckTime => overrideStuckTime;
-		public string LevelHeader => levelHeader;
+		public string LevelHeader => GameLanguage.IsRussian && !string.IsNullOrWhiteSpace(russianLevelHeader)
+			? russianLevelHeader : levelHeader;
 
 		public int LevelNum;
 

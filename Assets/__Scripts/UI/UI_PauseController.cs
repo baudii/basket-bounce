@@ -24,13 +24,13 @@ namespace BasketBounce.UI
         public void InitStuck()
 		{
 			levelSelectGO.SetActive(false);
-			header.text = "Stuck?";
+			header.text = GameLanguage.IsRussian ? "Застряли?" : "Stuck?";
 		}
 
 		public void InitPause()
 		{
 			levelSelectGO.SetActive(true);
-			header.text = "Menu";
+			header.text = GameLanguage.IsRussian ? "Меню" : "Menu";
 		}
 	}
 }
