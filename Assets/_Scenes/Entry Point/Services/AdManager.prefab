@@ -72,8 +72,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   androidBannerId:
   androidInterstitialId:
-  minimumIntervalSeconds: 90
-  gameOverRequirement: 3
-  levelCompleteRequirement: 3
+  androidRewardedId:
+  minimumIntervalSeconds: 180
+  gameOverRequirement: 8
+  levelCompleteRequirement: 5
   interstitialScript: {fileID: 1728377328994584587}
   bannerScript: {fileID: 1577357161288509335}

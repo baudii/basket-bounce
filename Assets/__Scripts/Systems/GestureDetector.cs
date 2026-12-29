@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
@@ -17,6 +18,7 @@ namespace BasketBounce.Systems
 		public static UnityAction<Vector2> OnSwipePerformed;
 
 		public event Action OnPress;
+		public bool SkippedIntro { get; private set; }
 		public Action<Vector2> OnDragStart;
 		public Action<Vector2> OnDragEnd;
 		public Func<Vector2, bool> OnDragUpdate;
@@ -25,6 +27,7 @@ namespace BasketBounce.Systems
 
 		private GameManager gameManager;
 		private EventSystem eventSystem;
+		readonly List<RaycastResult> hits = new();
 
 		bool isDragging;
 
@@ -63,13 +66,23 @@ namespace BasketBounce.Systems
 			input.Gesture.FingerPressed.performed += ctx =>
 			{
 				OnPress?.Invoke();
-				if (!trySkipIntro())
+				SkippedIntro = trySkipIntro();
+				if (!SkippedIntro && ctx.control.device is UnityEngine.InputSystem.Pointer pointer &&
+					!PressedButton(pointer.position.ReadValue()))
 					StartCoroutine(DragUpdate());
 			};
 			input.Gesture.FingerPressed.canceled += ctx =>
 			{
 				isDragging = false;
 			};
+		}
+
+		// Disabled buttons don't become selected, but taps on them still belong to the HUD.
+		bool PressedButton(Vector2 position)
+		{
+			var pointer = new PointerEventData(eventSystem) { position = position };
+			eventSystem.RaycastAll(pointer, hits);
+			return hits.Count > 0 && ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject) != null;
 		}
 
 		private Vector2 GetTouchPosition()

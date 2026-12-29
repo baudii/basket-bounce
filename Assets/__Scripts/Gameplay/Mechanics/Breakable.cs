@@ -45,6 +45,9 @@ namespace BasketBounce.Gameplay.Mechanics
 		Color initialColor;
 		Color[] initialColors;
 		int currentHits;
+		internal int HitsRemaining => hitsToFall - currentHits;
+		internal float FallGravity => gravityScale;
+		internal bool HasFallDelay => fallDelay > 0;
 
 		bool broken = false;
 

@@ -13,8 +13,8 @@ PlayerSettings:
   targetDevice: 2
   useOnDemandResources: 0
   accelerometerFrequency: 60
-  companyName: KK
-  productName: Ricochet
+  companyName: Kkhav
+  productName: Basket Bounce
   defaultCursor: {fileID: 0}
   cursorHotspot: {x: 0, y: 0}
   m_SplashScreenBackgroundColor: {r: 1, g: 1, b: 1, a: 0.56078434}
@@ -183,11 +183,11 @@ PlayerSettings:
   androidMaxAspectRatio: 2.1
   androidMinAspectRatio: 1
   applicationIdentifier:
-    Android: com.DefaultCompany.com.unity.template.mobile2D
-    Lumin: com.DefaultCompany.com.unity.template.mobile2D
-    Standalone: com.DefaultCompany.com.unity.template.mobile2D
-    iPhone: com.KK.Ricochet.game
-    tvOS: com.DefaultCompany.com.unity.template.mobile2D
+    Android: com.kkhav.basketbounce
+    Lumin: com.kkhav.basketbounce
+    Standalone: com.kkhav.basketbounce
+    iPhone: com.kkhav.basketbounce
+    tvOS: com.kkhav.basketbounce
   buildNumber:
     Standalone: 0
     VisionOS: 0
@@ -938,14 +938,14 @@ PlayerSettings:
   m_RenderingPath: 1
   m_MobileRenderingPath: 1
   windowsCopyVCRuntime: 1
-  metroPackageName: Ricochet
+  metroPackageName: BasketBounce
   metroPackageVersion: 
   metroCertificatePath: 
   metroCertificatePassword: 
   metroCertificateSubject: 
   metroCertificateIssuer: 
   metroCertificateNotAfter: 0000000000000000
-  metroApplicationDescription: Ricochet
+  metroApplicationDescription: Basket Bounce
   wsaImages: {}
   metroTileShortName: 
   metroTileShowName: 0

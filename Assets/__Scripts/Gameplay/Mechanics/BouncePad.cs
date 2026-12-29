@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using KK.Common.Gameplay;
 using BasketBounce.Gameplay.Levels;
@@ -13,6 +14,7 @@ namespace BasketBounce.Gameplay.Mechanics
 		[SerializeField] Transform arrows;
 
 		LevelData levelData;
+		internal IReadOnlyList<Switcher> Targets => switchers;
 
 		private void Start()
 		{

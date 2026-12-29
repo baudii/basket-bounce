@@ -23,6 +23,7 @@ namespace BasketBounce.Ads
         AdRequest request;
         Action onShown;
         bool showing, loading;
+        public bool Showing => showing;
         int retries;
 
         public void Init(string unitId, Action shown)

@@ -96,6 +96,8 @@ namespace BasketBounce.Systems
         public static void BannerImpression() => Report("banner_impression");
         public static void InterstitialImpression() => Report("interstitial_impression");
         public static void InterstitialClosed() => Report("interstitial_closed");
+        public static void RewardedImpression() => Report("rewarded_impression");
+        public static void LaserUnlocked() => Report("laser_unlocked");
 
         static void Report(string name)
         {

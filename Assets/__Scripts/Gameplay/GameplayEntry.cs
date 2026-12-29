@@ -20,6 +20,7 @@ namespace BasketBounce.Gameplay
 		public Ball Ball => ball;
 		public DollyCameraController Dolly => dolly;
 		public GestureDetector Gestures => gestureDetector;
+		public AdManager Ads { get; private set; }
 
 		public void Init(GameManager gameManager, LevelManager levelManager)
 		{
@@ -28,9 +29,12 @@ namespace BasketBounce.Gameplay
 			dolly.Init(levelManager, ball.transform);
 			finishIconHelper.Init(levelManager);
 
-#if (UNITY_ANDROID || UNITY_IOS) && !UNITY_EDITOR
+#if UNITY_ANDROID || UNITY_IOS || UNITY_EDITOR
             if (adManagerPrefab != null)
-                Instantiate(adManagerPrefab, transform).Init(gameManager, levelManager);
+            {
+                Ads = Instantiate(adManagerPrefab, transform);
+                Ads.Init(gameManager, levelManager);
+            }
             else
                 Debug.LogWarning("[Ads] Missing AdManager prefab.");
 #endif

@@ -491,6 +491,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 588a69dfedc5a534dbdfe5f3d37f169c, type: 3}
+--- !u!114 &105213243 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5451288194906981664, guid: 588a69dfedc5a534dbdfe5f3d37f169c, type: 3}
+  m_PrefabInstance: {fileID: 105213241}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
 --- !u!224 &105213242 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5905399258707400787, guid: 588a69dfedc5a534dbdfe5f3d37f169c, type: 3}
@@ -3892,6 +3903,8 @@ MonoBehaviour:
   hud: {fileID: 842962679}
   levels: {fileID: 7746477504809067375}
   playButton: {fileID: 8599691820595315386}
+  rateButton: {fileID: 105213243}
+  iosAppStoreId:
 --- !u!4 &1249093974
 Transform:
   m_ObjectHideFlags: 0

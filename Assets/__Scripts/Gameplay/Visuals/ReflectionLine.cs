@@ -1,90 +1,188 @@
 using System.Collections.Generic;
-using UnityEngine;
+using BasketBounce.Gameplay.Levels;
 using BasketBounce.Gameplay.Mechanics;
+using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace BasketBounce.Gameplay.Visuals
 {
-	public class ReflectionLine : MonoBehaviour
-	{
-		[SerializeField] float ballRadius;
-		[SerializeField] LineRenderer lineRenderer;
-		[SerializeField] float maxLength;
-		[SerializeField] int maxReflections;
-		[SerializeField] LayerMask bouncable;
+    public class ReflectionLine : MonoBehaviour
+    {
+        [SerializeField] LineRenderer lineRenderer;
+        [SerializeField] float maxLength;
+        [SerializeField] int maxReflections;
 
+        Scene scene;
+        PhysicsScene2D physics;
+        Rigidbody2D probe;
+        LaserContact contact;
+        GameObject geometry;
+        LevelData level;
+        readonly Dictionary<Rigidbody2D, Rigidbody2D> bodies = new();
+        readonly PhysicsShapeGroup2D shapes = new();
+        readonly List<Collider2D> originals = new();
+        Vector2 lastStart, lastVelocity;
+        float lastLength;
 
-		public void UpdateReflections(Vector2 start, Vector2 dir, float stretchForce)
-		{
-			// Объявляем переменные
-			Vector2 bouncePosition;
-			float currentLenght = 0;
-			float currentMaxLength = maxLength;
-			int reflections = 0;
+        void OnDisable() => lineRenderer.positionCount = 0;
 
-			// Равномерно уменьшаем максмальную длину, если мяч натянут слабо
-			currentMaxLength *= Mathf.Clamp(stretchForce, 0, 1);
+        void OnDestroy()
+        {
+            if (scene.isLoaded && gameObject.scene.isLoaded)
+                SceneManager.UnloadSceneAsync(scene);
+        }
 
-			// Сначала записываем данные во временную переменную, потом передаем их компоненту LineRenderer
-			List<Vector3> positions = new List<Vector3>();
-			positions.Add(start);
-			start += dir * ballRadius;
+        void CreateProbe(Rigidbody2D ball)
+        {
+            // Only physics lives here. Simulating the preview must never advance the game.
+            scene = SceneManager.CreateScene("Laser physics", new CreateSceneParameters(LocalPhysicsMode.Physics2D));
+            physics = scene.GetPhysicsScene2D();
+            var obj = new GameObject("Laser probe") { layer = ball.gameObject.layer };
+            SceneManager.MoveGameObjectToScene(obj, scene);
+            probe = obj.AddComponent<Rigidbody2D>();
+            probe.mass = ball.mass;
+            probe.gravityScale = ball.gravityScale;
+            probe.sharedMaterial = ball.sharedMaterial;
+            probe.collisionDetectionMode = ball.collisionDetectionMode;
+            var source = ball.GetComponent<CircleCollider2D>();
+            var circle = obj.AddComponent<CircleCollider2D>();
+            circle.radius = source.bounds.extents.x;
+            circle.sharedMaterial = source.sharedMaterial;
+            contact = obj.AddComponent<LaserContact>();
+        }
 
-			// Чтобы гарантированно избежать вечного цикла
-			if (maxReflections <= 0)
-			{
-				maxReflections = 4;
-			}
+        GameObject BodyFor(Rigidbody2D source)
+        {
+            // GetShapes returns world coordinates for static geometry and body-local
+            // coordinates otherwise. Keep all colliders on a falling shelf together.
+            if (!source) return geometry;
+            if (bodies.TryGetValue(source, out var copy)) return copy.gameObject;
 
-			while (currentLenght < currentMaxLength)
-			{
-				// Circle Cast, поскольку мы швыряем мяч. ballRadius = Ball.Collider.radius * Ball.transform.localScale 
-				RaycastHit2D hit = Physics2D.CircleCast(start, ballRadius, dir, currentMaxLength - currentLenght, bouncable);
+            var obj = new GameObject(source.name);
+            obj.transform.SetParent(geometry.transform, false);
+            copy = obj.AddComponent<Rigidbody2D>();
+            copy.constraints = source.constraints;
+            copy.mass = source.mass;
+            copy.collisionDetectionMode = source.collisionDetectionMode;
+            bodies.Add(source, copy);
+            return obj;
+        }
 
-				// Если луч не встретил препрятствий - выставляем точку, отдаленную от нынешней "отправной" точки в выбранную сторону на оставшуюся длину
-				if (hit.collider == null)
-				{
-					Vector3 lastPos = start + dir * (currentMaxLength - currentLenght);
+        void CopyLevel(LevelData current)
+        {
+            if (geometry)
+            {
+                geometry.SetActive(false);
+                Destroy(geometry);
+            }
+            geometry = new GameObject("Laser obstacles");
+            SceneManager.MoveGameObjectToScene(geometry, scene);
+            level = current;
+            bodies.Clear();
+            contact.ClearLevel();
+            Physics2D.SyncTransforms();
+            level.GetComponentsInChildren(originals);
+            foreach (var original in originals)
+            {
+                if (!original.enabled) continue;
+                original.TryGetComponent(out BouncePad pad);
+                original.TryGetComponent(out Breakable block);
+                // A switch can move a door during flight. End the preview there.
+                if (original.isTrigger && !pad && !block && !original.TryGetComponent<Finish>(out _) &&
+                    !original.TryGetComponent<Killable>(out _) && !original.TryGetComponent<ButtonActivator>(out _))
+                    continue;
 
-					positions.Add(lastPos);
-					break;
-				}
+                shapes.Clear();
+                if (original.GetShapes(shapes) == 0) continue;
+                var copy = BodyFor(original.attachedRigidbody).AddComponent<CustomCollider2D>();
+                copy.SetCustomShapes(shapes);
+                copy.sharedMaterial = original.sharedMaterial;
+                copy.isTrigger = original.isTrigger;
+                contact.Register(copy, pad, block);
+            }
+        }
 
-				// Луч встретил препятствие. Вычисляем направление отражения
-				dir = Vector2.Reflect(dir, hit.normal);
+        void ResetBodies()
+        {
+            foreach (var pair in bodies)
+            {
+                var source = pair.Key;
+                var copy = pair.Value;
+                copy.bodyType = source.bodyType;
+                copy.position = source.position;
+                copy.rotation = source.rotation;
+                copy.gravityScale = source.gravityScale;
+                copy.linearVelocity = source.linearVelocity;
+                copy.angularVelocity = source.angularVelocity;
+            }
+        }
 
-				if (hit.collider.isTrigger)
-				{
-					if (hit.collider.TryGetComponent(out BouncePad bp))
-					{
-						// Особое условие для поверхности BouncePad
-						dir = bp.transform.up.normalized;
-					}
-					else if (hit.collider.TryGetComponent(out Finish _) || hit.collider.TryGetComponent(out Killable _))
-					{
-						// Финиш и смерть заканчивают алгоритм
-						Vector3 lastPos = hit.point;
-						positions.Add(lastPos);
-						break;
-					}
-					// TODO: Кнопка, которая отключает двери
-				}
-				// Если мы здесь, значит препятствие - стена
+        public void UpdateReflections(LevelData current, Rigidbody2D ball, Vector2 start, Vector2 velocity, float stretchForce)
+        {
+            float distance = maxLength * Mathf.Clamp01(stretchForce);
+            if (distance <= 0 || velocity.sqrMagnitude < .01f)
+            {
+                lineRenderer.positionCount = 0;
+                return;
+            }
 
-				// Порядок важен, поскольку bouncePosition - временная переменная
-				bouncePosition = hit.point + hit.normal * ballRadius; // Вычисляем позицию центра мяча в момент столкновения
-				currentLenght += Vector2.Distance(start, bouncePosition);
-				start = bouncePosition;
+            if (lineRenderer.positionCount > 0 && current == level && start.Equals(lastStart) &&
+                velocity.Equals(lastVelocity) && distance == lastLength) return;
+            lastStart = start;
+            lastVelocity = velocity;
+            lastLength = distance;
+            lineRenderer.positionCount = 0;
+            if (!probe) CreateProbe(ball);
+            if (level != current) CopyLevel(current);
 
-				positions.Add(start);
+            // Clear previous overlaps, including shots starting inside a pad.
+            probe.simulated = false;
+            physics.Simulate(0);
+            ResetBodies();
+            probe.simulated = true;
+            probe.position = start;
+            probe.linearVelocity = velocity;
+            contact.ResetShot(velocity.magnitude);
+            Trace(start, velocity, distance);
+        }
 
-				reflections++;
+        void Trace(Vector2 start, Vector2 velocity, float distance)
+        {
+            var point = start;
+            Add(start);
+            float dt = Time.fixedDeltaTime;
+            int steps = Mathf.CeilToInt(distance / (dt * velocity.magnitude));
+            for (int i = 0; i < steps; i++)
+            {
+                physics.Simulate(dt);
+                var next = probe.position;
+                var outgoing = probe.linearVelocity;
+                if (contact.Stopped)
+                {
+                    point = next;
+                    break;
+                }
+                if ((velocity - outgoing).sqrMagnitude > .0001f)
+                {
+                    if (lineRenderer.positionCount > maxReflections) break;
+                    // The new velocity is already in effect at the end of this step.
+                    Add(point);
+                    velocity = outgoing;
+                }
+                point = next;
+            }
 
-				if (reflections > maxReflections)
-					break;
-			}
+            // Both ends of the gradient are transparent. A straight line needs an interior vertex.
+            if (lineRenderer.positionCount == 1) Add((start + point) * .5f);
+            Add(point);
+        }
 
-			lineRenderer.positionCount = positions.Count;
-			lineRenderer.SetPositions(positions.ToArray());
-		}
-	}
+        void Add(Vector2 point)
+        {
+            int i = lineRenderer.positionCount;
+            if (i > 0 && ((Vector2)lineRenderer.GetPosition(i - 1) - point).sqrMagnitude < .000004f) return;
+            lineRenderer.positionCount = i + 1;
+            lineRenderer.SetPosition(i, point);
+        }
+    }
 }

@@ -2,6 +2,7 @@
     "name": "BasketBounce.UI",
     "rootNamespace": "BasketBounce.UI",
     "references": [
+        "GUID:167f7061c09900c418ca31675c5bee81",
         "GUID:6055be8ebefd69e48b49212b09b47b2f",
         "GUID:b7a16d9f27dfd4770805a4cdc942c190",
         "GUID:b3c0df8a34fa04d4aa30bf17b47941eb",

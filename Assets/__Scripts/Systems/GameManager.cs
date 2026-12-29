@@ -10,6 +10,12 @@ namespace BasketBounce.Systems
         public readonly UnityEvent OnGameOverEvent = new();
 
         public bool IsPlaying { get; private set; }
+        public double PlaySeconds { get; private set; }
+
+        public void Tick(float deltaTime)
+        {
+            if (IsPlaying) PlaySeconds += deltaTime;
+        }
 
         public void ResumeGame()
         {

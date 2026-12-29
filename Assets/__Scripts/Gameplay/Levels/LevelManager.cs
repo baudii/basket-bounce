@@ -25,6 +25,62 @@ namespace BasketBounce.Gameplay.Levels
 		LevelSet currentLevelSet;
 		public LevelData CurrentLevelData { get; private set; }
 		public int CurrentLevel { get; private set; }
+		const int LaserIntroIndex = 3;
+		const int InitialCharges = 3;
+		const int StarsPerCharge = 10;
+		const string SpentKey = "Laser.Spent";
+		enum LaserState { Locked, On, Off }
+		LaserState laser;
+		int laserStars, spent;
+		string LaserKey => $"Laser.{LevelSetId}.{CurrentLevel}";
+		// Library 4 introduces the button. Only levels after the tutorial count toward rewards.
+		static bool CountsForLaser(int setId, int index) => setId != 0 || index > LaserIntroIndex;
+		public bool LaserAvailable => CurrentLevelData != null && (LevelSetId != 0 || CurrentLevel >= LaserIntroIndex);
+		public bool LaserUnlocked => laser != LaserState.Locked;
+		public bool HasLaser => laser == LaserState.On;
+		public bool LaserTutorial => LaserAvailable && LevelSetId == 0 && CurrentLevel == LaserIntroIndex && !LaserUnlocked;
+		public bool EarnedLaserCharge { get; private set; }
+		int TotalCharges => InitialCharges + laserStars / StarsPerCharge;
+		public int LaserCharges => testingLaserAd ? 0 : TotalCharges - spent;
+		public bool NeedsLaserAd => LaserAvailable && !LaserUnlocked && !LaserTutorial && LaserCharges == 0;
+		bool testingLaserAd;
+
+#if UNITY_EDITOR
+		[ContextMenu("Test laser ad for this visit")]
+		void TestLaserAd()
+		{
+			if (!Application.isPlaying || !LaserAvailable || (LevelSetId == 0 && CurrentLevel == LaserIntroIndex))
+			{
+				Debug.Log("Start Library 5 or a later level in Play Mode first.");
+				return;
+			}
+			testingLaserAd = true;
+			laser = LaserState.Locked;
+		}
+#endif
+
+		public void ToggleLaser()
+		{
+			if (!LaserAvailable || NeedsLaserAd) return;
+			if (!LaserUnlocked && LaserCharges > 0)
+				PlayerPrefs.SetInt(SpentKey, ++spent);
+			SaveLaser(HasLaser ? LaserState.Off : LaserState.On);
+		}
+
+		public void UnlockLaserFromAd()
+		{
+			if (!NeedsLaserAd) return;
+			SaveLaser(LaserState.On);
+			GameAnalytics.LaserUnlocked();
+		}
+
+		void SaveLaser(LaserState state)
+		{
+			laser = state;
+			if (testingLaserAd) return;
+			PlayerPrefs.SetInt(LaserKey, (int)state);
+			PlayerPrefs.Save();
+		}
 
 		public int LevelSetId => currentLevelSet.LevelSetId;
 		int NextSetIndex => currentLevelSet.transform.GetSiblingIndex() + 1;
@@ -37,11 +93,28 @@ namespace BasketBounce.Gameplay.Levels
 		{
 			RestoreLibraryOrder();
 			game = gameManager;
+			laserStars = 0;
 			foreach (Transform section in transform)
 			{
+				int setId = section.GetComponent<LevelSet>().LevelSetId;
 				section.gameObject.SetActive(false);
 				foreach (Transform level in section)
+				{
+					int index = level.GetSiblingIndex();
+					if (CountsForLaser(setId, index))
+						laserStars += PlayerPrefs.GetInt(GetEarnedStarsKey(index, setId));
 					level.gameObject.SetActive(false);
+				}
+			}
+
+			// Older saves could spend charges earned from Library 1–4. Keep the unlocks
+			// without making the player pay for it again at the next milestone.
+			int savedSpent = PlayerPrefs.GetInt(SpentKey);
+			spent = Mathf.Clamp(savedSpent, 0, TotalCharges);
+			if (spent != savedSpent)
+			{
+				PlayerPrefs.SetInt(SpentKey, spent);
+				PlayerPrefs.Save();
 			}
 		}
 
@@ -56,6 +129,9 @@ namespace BasketBounce.Gameplay.Levels
 
 		public void CloseSet()
 		{
+			EarnedLaserCharge = false;
+			laser = LaserState.Locked;
+			testingLaserAd = false;
 			GameAnalytics.LeaveLevel();
 			if (CurrentLevelData != null)
 				CurrentLevelData.gameObject.SetActive(false);
@@ -73,6 +149,9 @@ namespace BasketBounce.Gameplay.Levels
 
 			CurrentLevel = index;
 			CurrentLevelData = next;
+			EarnedLaserCharge = false;
+			testingLaserAd = false;
+			laser = (LaserState)PlayerPrefs.GetInt(LaserKey, next.isReflectionMode ? (int)LaserState.On : 0);
 			next.LevelNum = index;
 			next.gameObject.SetActive(true);
 			next.Init();
@@ -86,6 +165,7 @@ namespace BasketBounce.Gameplay.Levels
 
 		public void Restart()
 		{
+			EarnedLaserCharge = false;
 			GameAnalytics.Restart();
 			CurrentLevelData.ResetLevel();
 			OnLevelSetupEvent.Invoke(CurrentLevelData);
@@ -95,7 +175,9 @@ namespace BasketBounce.Gameplay.Levels
 		public void OnFinishedLevel(ScoreData scoreData)
 		{
 			GameAnalytics.Complete(scoreData.stars, scoreData.bounces);
+			int before = TotalCharges;
 			TrySaveStars(scoreData.stars);
+			EarnedLaserCharge = TotalCharges > before;
 			int unlockedSet = LevelSetId;
 			if (CurrentLevel + 1 < currentLevelSet.LevelCount)
 				TrySaveLastDiscoveredLevel();
@@ -104,6 +186,7 @@ namespace BasketBounce.Gameplay.Levels
 
 			if (unlockedSet > PlayerPrefs.GetInt(GetLastLevelSetIdKey(), 0))
 				PlayerPrefs.SetInt(GetLastLevelSetIdKey(), unlockedSet);
+			PlayerPrefs.Save();
 			OnFinishedLevelEvent.Invoke(scoreData);
 		}
 
@@ -172,7 +255,11 @@ namespace BasketBounce.Gameplay.Levels
 			var earnedStarsKey = GetEarnedStarsKey(CurrentLevel, currentLevelSet.LevelSetId);
 			int savedProgress = PlayerPrefs.GetInt(earnedStarsKey, 0);
 			if (stars > savedProgress)
+			{
+				if (CountsForLaser(LevelSetId, CurrentLevel))
+					laserStars += stars - savedProgress;
 				PlayerPrefs.SetInt(earnedStarsKey, stars);
+			}
 		}
 
 		void TrySaveLastDiscoveredLevel()

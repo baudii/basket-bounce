@@ -26,6 +26,7 @@ namespace BasketBounce.UI
 
 		GameplayEntry gameplay;
 		bool isShowingLevelSetName;
+		bool tutorialFollows;
 		public void Init(GameplayEntry gameplay)
 		{
 			this.gameplay = gameplay;
@@ -50,8 +51,9 @@ namespace BasketBounce.UI
 			levelSetTextField.text = GameLanguage.SectionName(name);
         }
 
-        public void StartAnimation(string header, int level)
+		public void StartAnimation(string header, int level, bool tutorialFollows)
 		{
+			this.tutorialFollows = tutorialFollows;
 			target.DOKill();
 			levelTextField.DOKill();
 			headerTextField.DOKill();
@@ -73,16 +75,27 @@ namespace BasketBounce.UI
 			levelTextField.DOFade(1, textAnimDuration).SetDelay(appearDelay).SetUpdate(true);
 			headerTextField.DOFade(1, textAnimDuration).SetDelay(appearDelay + delayBetweenAppear).SetUpdate(true);
 
-			// Dissapear
-			// textRect.DOLocalMoveX(initialTextXPos, duration).SetDelay(duration + delay).SetUpdate(true); Previous animation dissapear
 			levelTextField.DOFade(0, duration).SetDelay(delay - delayBetweenAppear + textAnimDuration).SetUpdate(true);
-			headerTextField.DOFade(0, duration).SetDelay(delay - delayBetweenAppear + textAnimDuration).SetUpdate(true);
+			var fadeTitle = headerTextField.DOFade(0, duration).SetDelay(delay - delayBetweenAppear + textAnimDuration).SetUpdate(true);
+			if (tutorialFollows)
+			{
+				// Hand off to the hint when the text disappears, without fading out the backdrop first.
+				fadeTitle.OnComplete(Close);
+				return;
+			}
 
-
-            target.DOFade(initialAlpha, duration)
+			target.DOFade(initialAlpha, duration)
 				.SetDelay(delay + duration)
 				.SetUpdate(true)
-				.OnComplete(() => gameObject.SetActive(false));
+				.OnComplete(Close);
+		}
+
+		void Close()
+		{
+			gameObject.SetActive(false);
+			var color = target.color;
+			color.a = initialAlpha;
+			target.color = color;
 		}
 
 		void SlowStop()
@@ -94,9 +107,11 @@ namespace BasketBounce.UI
 				headerTextField.DOKill(false);
 				levelSetTextField.DOKill(false);
 
-				// Old animation
-				// textRect.DOKill(false);
-				// textRect.DOLocalMoveX(initialTextXPos, duration).SetUpdate(true);
+				if (tutorialFollows)
+				{
+					Close();
+					return;
+				}
 
 				levelTextField.DOFade(0, duration).SetUpdate(true);
 				headerTextField.DOFade(0, duration).SetUpdate(true);
@@ -106,7 +121,7 @@ namespace BasketBounce.UI
 					.SetUpdate(true)
 					.OnComplete(() =>
 					{
-						gameObject.SetActive(false);
+						Close();
 						DOTween.Kill(textRect);
 					});
 			}

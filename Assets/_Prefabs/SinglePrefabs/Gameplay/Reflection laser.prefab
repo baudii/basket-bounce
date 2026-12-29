@@ -146,7 +146,7 @@ LineRenderer:
     shadowBias: 0.5
     generateLightingData: 0
   m_MaskInteraction: 0
-  m_UseWorldSpace: 0
+  m_UseWorldSpace: 1
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
 --- !u!114 &3268613373933519458
@@ -161,10 +161,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b759ac2a0223c64c91ae1a89b438f2d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ballRadius: 0.28
   lineRenderer: {fileID: 8740981633210897647}
   maxLength: 12
   maxReflections: 4
-  bouncable:
-    serializedVersion: 2
-    m_Bits: 257

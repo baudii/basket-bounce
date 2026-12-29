@@ -288,12 +288,12 @@ namespace BasketBounce.Gameplay
 
 		void StartBallStretch(Vector2 startPos)
 		{
-			if (CurrentState != BallState.Preparation)
+			if (CurrentState != BallState.Preparation || levelManager.LaserTutorial)
 				return;
 
 			lineController.gameObject.SetActive(true);
 
-			if (levelManager.CurrentLevelData.isReflectionMode)
+			if (levelManager.HasLaser)
 				reflectionLine.gameObject.SetActive(true);
 
 			OnBallStartStretch?.Invoke();
@@ -333,9 +333,21 @@ namespace BasketBounce.Gameplay
 			lineController.UpdateState(speed, direction.normalized);
 			float hasSpeed = speed >= minSpeed ? 1 : 0;
 			if (reflectionLine.gameObject.activeSelf)
-				reflectionLine.UpdateReflections(initialPosition, direction.normalized, clamped * hasSpeed);
+				reflectionLine.UpdateReflections(levelManager.CurrentLevelData, rb, newPos, LaunchVelocity(direction), clamped * hasSpeed);
 
 			return true;
+		}
+
+		Vector2 LaunchVelocity(Vector2 direction)
+		{
+			if (useThreshhold)
+			{
+				var snapped = Utils.GetClosestDirection2D(direction, threshHold);
+				if (snapped != Vector2.zero)
+					direction = snapped;
+			}
+
+			return direction.normalized * speed * speedMultiplier;
 		}
 
 		void ReleaseBall(Vector2 direction)
@@ -359,17 +371,7 @@ namespace BasketBounce.Gameplay
 
 			OnBallReleased?.Invoke();
 
-			if (useThreshhold)
-			{
-				var dir = Utils.GetClosestDirection2D(direction, threshHold);
-				if (dir != Vector2.zero)
-				{
-					direction = dir;
-
-				}
-			}
-
-			rb.linearVelocity = direction.normalized * speed * speedMultiplier;
+			rb.linearVelocity = LaunchVelocity(direction);
 
 			animator.SetBool("IsRotating", true);
 
@@ -435,7 +437,7 @@ namespace BasketBounce.Gameplay
 			transform.DOScaleY(initialScale.y * Mathf.Pow(bounceScaleValue, speed), bounceAnimationDuration).OnComplete(() => transform.DOScaleY(initialScale.y, bounceAnimationDuration));
 			bounces++;
 			OnBallBounce?.Invoke(bounces);
-			if (bounces > 100)
+			if (bounces >= 100)
 			{
 				Die(false);
 			}

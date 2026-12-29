@@ -4,6 +4,7 @@ using BasketBounce.Systems;
 using BasketBounce.Gameplay;
 using BasketBounce.Gameplay.Levels;
 using BasketBounce.Models;
+using TMPro;
 using KK.Common;
 
 
@@ -37,6 +38,10 @@ namespace BasketBounce.UI
 		[SerializeField] AudioSource src;
 		[SerializeField] UI_BounceCounter bounceCounter;
 		[SerializeField] UI_Overview overview;
+		[SerializeField] UI_LaserButton laserButton;
+		[SerializeField] TMP_Text laserAward;
+		[SerializeField] Button reviewButton;
+		[SerializeField] TMP_Text reviewLabel;
 
 		[Header("Level Header")]
 		[SerializeField] UI_LevelNameController levelNameMainUI;
@@ -69,6 +74,14 @@ namespace BasketBounce.UI
 			gameManager = controller.Game;
 			levelManager = controller.Levels;
 			ball = gameplay.Ball;
+			laserButton.Init(controller, gameplay, levelNameMainUI);
+			laserAward.text = GameLanguage.IsRussian ? "+1 активация лазера" : "+1 laser charge";
+			reviewLabel.text = GameLanguage.IsRussian ? "ОЦЕНИТЬ ИГРУ" : "RATE GAME";
+			reviewButton.onClick.AddListener(() =>
+			{
+				reviewButton.gameObject.SetActive(false);
+				Controller.RateGame();
+			});
 
 			bounceCounter.Init(ball);
 			levelSelectorScreen.Init(levelManager);
@@ -223,15 +236,17 @@ namespace BasketBounce.UI
 		public void OnLevelSetup(LevelData _)
 		{
 			levelSelectorScreen.UpdateLevelSelector();
+			if (gameManager.IsPlaying) laserButton.Show();
 		}
 
 		void OnLevelIsLoaded(LevelData currentLevelData)
 		{
+			laserButton.ResetHint();
 			var header = currentLevelData.LevelHeader;
 			var level = currentLevelData.LevelNum + 1;
 
 			levelNameMainUI.gameObject.SetActive(true);
-			levelNameMainUI.StartAnimation(header, level);
+			levelNameMainUI.StartAnimation(header, level, levelManager.LaserTutorial);
 		}
 
 		void OnLevelSetAvailable(LevelSet levelSet)
@@ -267,6 +282,7 @@ namespace BasketBounce.UI
 		{
 			this.Log("On In Game Enter");
 			DisableAll();
+			laserButton.Show();
 			bounceCounter.gameObject.SetActive(true);
 			SetState(MenuState.None);
 		}
@@ -274,6 +290,7 @@ namespace BasketBounce.UI
 		void OnInGameExit()
 		{
 			this.Log("On In Game Exit");
+			laserButton.gameObject.SetActive(false);
 			mainUiBgImage.gameObject.SetActive(true);
 			bounceCounter.gameObject.SetActive(false);
 		}
@@ -287,12 +304,16 @@ namespace BasketBounce.UI
 		public void ShowLevelCompleteScreen(ScoreData scoreData)
 		{
 			SetState(MenuState.LevelCompleted);
+			laserButton.ResetHint();
+			laserAward.gameObject.SetActive(levelManager.EarnedLaserCharge);
+			reviewButton.gameObject.SetActive(Controller.OfferReviewAfterWin());
 			src.PlayOneShot(GameAssets.WinSound, 0.3f);
 			levelCompleteScreen.SetStars(scoreData);
 		}
 
 		public void ShowGameOverScreen()
 		{
+			laserButton.RegisterLoss();
 			SetState(MenuState.GameOver);
 		}
 
